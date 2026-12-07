@@ -1,0 +1,11 @@
+.env
+.env.local
+.DS_Store
+Thumbs.db
+__pycache__/
+*.py[cod]
+venv/
+.venv/
+.vscode/
+.idea/
+learned_cases_update.json

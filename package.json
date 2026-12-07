@@ -1,0 +1,11 @@
+{
+  "name": "giai-ma-phu-nu-24-7",
+  "version": "3.0.0",
+  "description": "Giải Mã Phụ Nữ 24/7 — Trợ Lý Thấu Cảm Dành Cho Đàn Ông (Tác giả: Sandy Thảo Nguyên)",
+  "author": "Sandy Thảo Nguyên",
+  "license": "MIT",
+  "scripts": {
+    "add-case": "python3 scripts/feedback_loop.py",
+    "import-web": "python3 scripts/feedback_loop.py --import learned_cases_update.json"
+  }
+}
