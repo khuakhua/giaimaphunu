@@ -3,7 +3,7 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Giải Mã Phụ Nữ 24/7 — Trợ Lý Thấu Cảm Dành Cho Đàn Ông (v3.6 Pro)</title>
+  <title>Giải Mã Phụ Nữ 24/7 — Trợ Lý Thấu Cảm Dành Cho Đàn Ông (v3.7 Auto-Discovery)</title>
   <script src="https://cdn.tailwindcss.com"></script>
   <link href="https://fonts.googleapis.com/css2?family=Be+Vietnam+Pro:wght@400;500;600;700&display=swap" rel="stylesheet">
   <style>
@@ -18,7 +18,7 @@
     <!-- Header -->
     <header class="text-center mb-8">
       <div class="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-pink-500/10 border border-pink-500/30 text-pink-300 text-xs font-medium mb-3">
-        <span>✨ Phiên bản v3.6 Pro — Đọc Ảnh Chat & Tự Động Đồng Bộ GitHub</span>
+        <span>✨ Phiên bản v3.7 Pro — Tự Động Nhận Diện Model AI & Đồng Bộ GitHub</span>
       </div>
       <h1 class="text-2xl md:text-4xl font-bold bg-gradient-to-r from-pink-400 via-purple-300 to-indigo-400 bg-clip-text text-transparent">
         Giải Mã Phụ Nữ 24/7
@@ -248,7 +248,6 @@
           fileSha = existing.sha;
           try {
             currentItems = JSON.parse(base64ToUtf8(existing.content));
-            // Lọc bỏ các bản ghi lỗi cũ nếu có
             currentItems = currentItems.filter(it => it.analysis && !it.analysis.startsWith('Không nhận được phản hồi'));
           } catch (_) {
             currentItems = [];
@@ -288,12 +287,33 @@
       }
     }
 
-    async function callGeminiWithFallback(apiKey, parts) {
-      const models = ['gemini-2.5-flash', 'gemini-2.0-flash', 'gemini-1.5-flash'];
-      let lastError = '';
+    async function callGeminiSmart(apiKey, parts) {
+      // Bước 1: Hỏi trực tiếp Google danh sách model mà API Key này được phép dùng
+      const listRes = await fetch(`https://generativelanguage.googleapis.com/v1beta/models?key=${encodeURIComponent(apiKey)}`);
+      const listData = await listRes.json();
 
-      for (const model of models) {
-        const res = await fetch(`https://generativelanguage.googleapis.com/v1beta/models/${model}:generateContent?key=${encodeURIComponent(apiKey)}`, {
+      if (!listRes.ok) {
+        throw new Error(listData?.error?.message || `API Key không hợp lệ (HTTP ${listRes.status})`);
+      }
+
+      const validModels = (listData.models || [])
+        .filter(m => (m.supportedGenerationMethods || []).includes('generateContent'))
+        .map(m => m.name); // dạng "models/gemini-..."
+
+      if (!validModels.length) {
+        throw new Error('API Key hợp lệ nhưng tài khoản chưa kích hoạt model tạo nội dung nào.');
+      }
+
+      // Ưu tiên chọn dòng flash mới nhất trước
+      const preferred = validModels.find(n => n.includes('2.5-flash') && !n.includes('lite'))
+        || validModels.find(n => n.includes('flash'))
+        || validModels[0];
+
+      const orderedModels = [preferred, ...validModels.filter(n => n !== preferred)].slice(0, 4);
+      let errors = [];
+
+      for (const modelName of orderedModels) {
+        const res = await fetch(`https://generativelanguage.googleapis.com/v1beta/${modelName}:generateContent?key=${encodeURIComponent(apiKey)}`, {
           method: 'POST',
           headers: { 'Content-Type': 'application/json' },
           body: JSON.stringify({ contents: [{ parts }] })
@@ -302,9 +322,9 @@
         if (res.ok && data?.candidates?.[0]?.content?.parts?.[0]?.text) {
           return data.candidates[0].content.parts[0].text;
         }
-        lastError = data?.error?.message || `HTTP ${res.status} (${model})`;
+        errors.push(`[${modelName}]: ${data?.error?.message || res.status}`);
       }
-      throw new Error(lastError);
+      throw new Error(errors.join('\n'));
     }
 
     async function analyzeSituation() {
@@ -330,7 +350,7 @@ Ghi chú/Tình huống kèm theo: "${input || 'Phân tích tin nhắn trong ản
       }
 
       try {
-        const reply = await callGeminiWithFallback(apiKey, parts);
+        const reply = await callGeminiSmart(apiKey, parts);
 
         document.getElementById('resultBox').classList.remove('hidden');
         document.getElementById('aiOutput').textContent = reply;
@@ -347,7 +367,7 @@ Ghi chú/Tình huống kèm theo: "${input || 'Phân tích tin nhắn trong ản
         document.getElementById('resultBox').classList.remove('hidden');
         document.getElementById('pushResultMsg').textContent = '⚠️ Chưa lưu vì API Key đang báo lỗi';
         document.getElementById('pushResultMsg').className = 'text-xs text-amber-400';
-        document.getElementById('aiOutput').textContent = 'Chi tiết lỗi từ Google Gemini API:\n' + e.message + '\n\n👉 Gợi ý kiểm tra: Hãy chắc chắn bạn đã copy đủ chuỗi mã AIzaSy... không dính khoảng trắng ở đầu hoặc cuối.';
+        document.getElementById('aiOutput').textContent = 'Chi tiết phản hồi từ Google:\n' + e.message;
       } finally {
         btn.disabled = false;
         btn.textContent = '🔍 Giải Mã & Tự Động Cập Nhật';
