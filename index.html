@@ -3,413 +3,298 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Giải Mã Phụ Nữ 24/7 — Trợ Lý Thấu Cảm Dành Cho Đàn Ông (v3.0 Pro)</title>
+  <title>Giải Mã Phụ Nữ 24/7 — Trợ Lý Thấu Cảm Dành Cho Đàn Ông (v3.5 Auto-Sync)</title>
   <script src="https://cdn.tailwindcss.com"></script>
   <link href="https://fonts.googleapis.com/css2?family=Be+Vietnam+Pro:wght@400;500;600;700&display=swap" rel="stylesheet">
   <style>
-    body { font-family: 'Be Vietnam Pro', sans-serif; background-color: #FDFBF7; color: #2D2A26; }
-    .card-shadow { box-shadow: 0 10px 30px -5px rgba(180, 130, 100, 0.12); }
-    .flip-card { perspective: 1000px; height: 220px; cursor: pointer; }
-    .flip-inner { position: relative; width: 100%; height: 100%; transition: transform 0.6s; transform-style: preserve-3d; }
-    .flip-card.flipped .flip-inner { transform: rotateY(180deg); }
-    .flip-front, .flip-back { position: absolute; width: 100%; height: 100%; backface-visibility: hidden; border-radius: 1rem; padding: 1.25rem; display: flex; flex-direction: column; justify-content: center; }
-    .flip-back { transform: rotateY(180deg); }
+    body { font-family: 'Be Vietnam Pro', sans-serif; background: #0f172a; color: #f8fafc; }
+    .glass { background: rgba(30, 41, 59, 0.75); backdrop-filter: blur(12px); border: 1px solid rgba(148, 163, 184, 0.15); }
+    .gradient-btn { background: linear-gradient(135deg, #ec4899 0%, #8b5cf6 100%); }
+    .gradient-btn:hover { opacity: 0.92; }
   </style>
 </head>
-<body class="min-h-screen flex flex-col">
-  <header class="bg-gradient-to-r from-rose-950 via-rose-900 to-amber-900 text-white py-6 px-4 shadow-md">
-    <div class="max-w-5xl mx-auto flex flex-col md:flex-row md:items-center md:justify-between gap-4">
-      <div>
-        <span class="inline-block bg-white/15 text-amber-200 text-xs font-semibold px-3 py-1 rounded-full mb-2">
-          Tác giả: Sandy Thảo Nguyên • Phiên bản 3.0.0 Pro (Production)
+<body class="min-h-screen pb-16">
+  <div class="max-w-4xl mx-auto px-4 pt-8">
+    <!-- Header -->
+    <header class="text-center mb-8">
+      <div class="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-pink-500/10 border border-pink-500/30 text-pink-300 text-xs font-medium mb-3">
+        <span>✨ Phiên bản v3.5 Pro — Tự Động Đồng Bộ GitHub Cloud</span>
+      </div>
+      <h1 class="text-2xl md:text-4xl font-bold bg-gradient-to-r from-pink-400 via-purple-300 to-indigo-400 bg-clip-text text-transparent">
+        Giải Mã Phụ Nữ 24/7
+      </h1>
+      <p class="text-slate-400 text-sm mt-2">
+        Trợ Lý Thấu Cảm & Kho Tri Thức Giao Tiếp Tinh Tế Dành Cho Đàn Ông • Tác giả: Sandy Thảo Nguyên
+      </p>
+    </header>
+
+    <!-- Cấu hình API & GitHub Auto-Sync -->
+    <section class="glass rounded-2xl p-5 mb-6">
+      <div class="flex items-center justify-between mb-3">
+        <h2 class="text-sm font-semibold text-slate-200 flex items-center gap-2">
+          <span>⚙️ Kết Nối Động Cơ AI & Kho GitHub Tự Động</span>
+        </h2>
+        <span id="syncStatusBadge" class="text-xs px-2.5 py-1 rounded-full bg-slate-800 text-slate-400">
+          Chưa cấu hình GitHub Token
         </span>
-        <h1 class="text-2xl md:text-3xl font-bold tracking-tight">Giải Mã Phụ Nữ 24/7</h1>
-        <p class="text-rose-100 text-sm mt-1">Trợ Lý Thấu Cảm, Kiểm Duyệt Tin Nhắn & Học Hỏi Liên Tục Dành Cho Đàn Ông</p>
       </div>
-      <div class="flex flex-wrap items-center gap-2">
-        <input id="apiKeyInput" type="password" placeholder="Nhập Gemini API Key (tùy chọn)..." class="px-3 py-2 rounded-lg text-sm text-gray-800 bg-white/95 focus:outline-none w-56" />
-        <button onclick="saveApiKey()" class="bg-amber-500 hover:bg-amber-600 text-white text-sm font-semibold px-4 py-2 rounded-lg transition">
-          Lưu Key
-        </button>
-      </div>
-    </div>
-  </header>
-
-  <main class="max-w-5xl mx-auto w-full px-4 py-8 space-y-10 flex-1">
-    <!-- 1. Bộ Giải Mã Tình Huống & Vòng Lặp Học Hỏi -->
-    <section class="bg-white rounded-2xl p-6 md:p-8 card-shadow border border-rose-100">
-      <div class="flex flex-wrap items-center justify-between gap-2 mb-4">
-        <h2 class="text-xl font-bold text-rose-900">1. Bộ Giải Mã Tình Huống & Vòng Lặp Học Hỏi (4 Bước)</h2>
-        <span class="text-xs bg-rose-50 text-rose-700 px-3 py-1 rounded-full font-medium">Xoa dịu trước – Lý trí sau</span>
-      </div>
-
-      <div class="grid md:grid-cols-3 gap-4 mb-4">
-        <div class="md:col-span-2">
-          <label class="block text-sm font-semibold text-gray-700 mb-2">Câu nói, tin nhắn hoặc biểu hiện của vợ:</label>
-          <textarea id="wifeInput" rows="3" placeholder="Ví dụ: 'Để tôi phải rơi vào tâm trạng đòi hỏi sự yêu thương quan tâm' hoặc 'Em không sao đâu, tùy anh'..." class="w-full rounded-xl border border-gray-200 p-3.5 text-sm focus:ring-2 focus:ring-rose-400 focus:outline-none"></textarea>
+      <div class="grid grid-cols-1 md:grid-cols-2 gap-3">
+        <div>
+          <label class="block text-xs text-slate-400 mb-1">1. Google Gemini API Key</label>
+          <input id="geminiKey" type="password" placeholder="AIzaSy..." class="w-full px-3 py-2 rounded-xl bg-slate-900/90 border border-slate-700 text-sm focus:outline-none focus:border-pink-500" />
         </div>
         <div>
-          <label class="block text-sm font-semibold text-gray-700 mb-2">Ngữ cảnh hiện tại:</label>
-          <select id="contextSelect" class="w-full rounded-xl border border-gray-200 p-3 text-sm bg-white focus:ring-2 focus:ring-rose-400 focus:outline-none mb-3">
-            <option value="overload">Vợ mệt mỏi / quá tải việc nhà & con cái</option>
-            <option value="pride">Vợ tổn thương lòng tự trọng vì phải lên tiếng</option>
-            <option value="cycle">Vợ sắp đến kỳ / nhạy cảm hormone</option>
-            <option value="reconciled">Vợ vừa hạ hỏa ('Em hết giận rồi')</option>
-            <option value="daily">Giao tiếp ẩn ý hằng ngày</option>
-          </select>
-          <button onclick="analyzeSituation()" id="analyzeBtn" class="w-full bg-rose-800 hover:bg-rose-900 text-white font-semibold py-3 rounded-xl transition shadow-sm">
-            Giải Mã Ngay
+          <label class="block text-xs text-slate-400 mb-1">2. GitHub Token (Tự động lưu lên kho giaimaphunu)</label>
+          <input id="githubToken" type="password" placeholder="github_pat_..." class="w-full px-3 py-2 rounded-xl bg-slate-900/90 border border-slate-700 text-sm focus:outline-none focus:border-purple-500" />
+        </div>
+      </div>
+      <div class="flex flex-wrap items-center justify-between gap-2 mt-3">
+        <label class="inline-flex items-center gap-2 text-xs text-slate-300 cursor-pointer">
+          <input id="autoPushToggle" type="checkbox" checked class="rounded text-pink-500 focus:ring-0" />
+          <span>Tự động đẩy lên GitHub ngay sau khi giải mã xong (không cần bấm lưu thủ công)</span>
+        </label>
+        <button onclick="saveConfig()" class="px-4 py-1.5 rounded-xl bg-slate-800 hover:bg-slate-700 text-xs font-medium text-pink-300 border border-pink-500/30 transition">
+          Lưu Cấu Hình
+        </button>
+      </div>
+    </section>
+
+    <!-- Khu vực nhập tình huống -->
+    <section class="glass rounded-2xl p-5 mb-6">
+      <label class="block text-sm font-semibold text-slate-200 mb-2">
+        💬 Nhập tin nhắn, lời nói hoặc động thái mới của cô ấy:
+      </label>
+      <textarea id="userInput" rows="4" placeholder="Ví dụ: Vợ nhắn 'Em không sao đâu, anh cứ làm việc tiếp đi' hoặc kể lại tình huống vừa xảy ra..." class="w-full p-3.5 rounded-xl bg-slate-900/90 border border-slate-700 text-sm text-slate-100 focus:outline-none focus:border-pink-500"></textarea>
+
+      <div class="flex flex-wrap items-center justify-between gap-3 mt-4">
+        <div class="flex flex-wrap gap-2">
+          <button onclick="quickSample('Em không sao đâu, hơi mệt chút thôi. Anh cứ làm việc tiếp đi.')" class="text-xs px-3 py-1.5 rounded-lg bg-slate-800 hover:bg-slate-700 text-slate-300">
+            Mẫu: "Em không sao đâu"
+          </button>
+          <button onclick="quickSample('Nghĩa vợ chồng quan trọng nhất là hai chữ TRÁCH NHIỆM, không phải lời nói chót lưỡi đầu môi.')" class="text-xs px-3 py-1.5 rounded-lg bg-slate-800 hover:bg-slate-700 text-slate-300">
+            Mẫu: Đề cao chữ Trách Nhiệm
           </button>
         </div>
-      </div>
-
-      <div class="flex flex-wrap gap-2 mb-6">
-        <span class="text-xs text-gray-500 self-center">Tình huống mẫu:</span>
-        <button onclick="fillSample('Để tôi phải thấy nhục nhã với đòi hỏi của chính mình sao anh', 'pride')" class="text-xs bg-amber-50 hover:bg-amber-100 text-amber-900 px-3 py-1.5 rounded-lg border border-amber-200 transition">
-          "Để tôi phải thấy nhục nhã..."
+        <button id="analyzeBtn" onclick="analyzeSituation()" class="gradient-btn px-6 py-2.5 rounded-xl font-semibold text-sm text-white shadow-lg shadow-pink-500/20 transition">
+          🔍 Giải Mã & Tự Động Cập Nhật
         </button>
-        <button onclick="fillSample('Sáng 6h tôi dậy chở con đi học. Việc thấy đơn độc một mình.', 'overload')" class="text-xs bg-amber-50 hover:bg-amber-100 text-amber-900 px-3 py-1.5 rounded-lg border border-amber-200 transition">
-          "Thấy đơn độc một mình"
-        </button>
-        <button onclick="fillSample('Em ăn rồi. Cũng hết giận rồi.', 'reconciled')" class="text-xs bg-emerald-50 hover:bg-emerald-100 text-emerald-900 px-3 py-1.5 rounded-lg border border-emerald-200 transition">
-          "Em ăn rồi. Cũng hết giận rồi."
-        </button>
-      </div>
-
-      <div id="resultBox" class="hidden space-y-4 border-t border-gray-100 pt-6">
-        <div class="grid md:grid-cols-2 gap-4">
-          <div class="bg-rose-50/70 rounded-xl p-4 border border-rose-100">
-            <h3 class="text-sm font-bold text-rose-900 mb-1">🔍 Bước 1: Giải mã ẩn ý bên dưới (Subtext)</h3>
-            <p id="resSubtext" class="text-sm text-gray-700 leading-relaxed"></p>
-          </div>
-          <div class="bg-amber-50/70 rounded-xl p-4 border border-amber-100">
-            <h3 class="text-sm font-bold text-amber-900 mb-1">⚠️ Bước 2: Điểm lệch pha cần tuyệt đối tránh</h3>
-            <p id="resAvoid" class="text-sm text-gray-700 leading-relaxed"></p>
-          </div>
-        </div>
-
-        <div class="bg-emerald-50/70 rounded-xl p-5 border border-emerald-100">
-          <div class="flex flex-wrap items-center justify-between gap-2 mb-2">
-            <h3 class="text-sm font-bold text-emerald-900">💬 Bước 3: Câu nhắn gợi ý (Tự nhiên & Giữ tự trọng cho vợ)</h3>
-            <div class="flex gap-2">
-              <button onclick="saveCaseToLoop()" class="text-xs bg-amber-600 hover:bg-amber-700 text-white px-3 py-1 rounded-lg font-medium transition">
-                + Lưu vào Kho Học Hỏi
-              </button>
-              <button onclick="copyReply()" class="text-xs bg-emerald-700 hover:bg-emerald-800 text-white px-3 py-1 rounded-lg font-medium transition">
-                Sao chép câu nhắn
-              </button>
-            </div>
-          </div>
-          <p id="resReply" class="text-sm font-medium text-gray-800 bg-white p-3.5 rounded-lg border border-emerald-200"></p>
-          <p class="text-xs text-emerald-800 mt-3"><strong>🎯 Hành động cụ thể trong ngày:</strong> <span id="resAction"></span></p>
-        </div>
-
-        <div class="bg-slate-50 rounded-xl p-4 border border-slate-200">
-          <h3 class="text-sm font-bold text-slate-800 mb-1">🔄 Bước 4: Vòng lặp mở rộng (Tình huống liền kề cần chuẩn bị)</h3>
-          <p id="resLoop" class="text-sm text-slate-700"></p>
-        </div>
       </div>
     </section>
 
-    <!-- 2. Trạm Kiểm Duyệt SOS Trước Khi Bấm Gửi -->
-    <section class="bg-white rounded-2xl p-6 md:p-8 card-shadow border border-amber-200/80">
-      <div class="flex flex-wrap items-center justify-between gap-2 mb-3">
-        <h2 class="text-xl font-bold text-rose-900">2. Trạm Kiểm Duyệt "SOS Trước Khi Bấm Gửi"</h2>
-        <span class="text-xs bg-amber-100 text-amber-900 px-3 py-1 rounded-full font-semibold">Ngăn ngừa tự ái & hiểu lầm</span>
+    <!-- Kết quả giải mã -->
+    <section id="resultBox" class="hidden glass rounded-2xl p-6 mb-6 border-pink-500/30">
+      <div class="flex items-center justify-between mb-4 pb-3 border-b border-slate-700/70">
+        <h3 class="font-bold text-pink-300 text-base">💡 Kết Quả Giải Mã & Phương Án Ứng Xử</h3>
+        <span id="pushResultMsg" class="text-xs text-emerald-400 font-medium"></span>
       </div>
-      <p class="text-sm text-gray-600 mb-4">Dán nháp tin nhắn bạn định gửi cho vợ vào đây để kiểm tra xem có vô tình chứa từ khóa gây tổn thương, xin lỗi lặp lại hay kể lể lo âu không.</p>
-      <div class="flex flex-col md:flex-row gap-3">
-        <input id="draftInput" type="text" placeholder="Ví dụ: 'Sorry vợ chiều giờ chồng đi lòng vòng tìm việc...' hoặc 'Chồng đâu có làm gì đâu'..." class="flex-1 rounded-xl border border-gray-200 px-4 py-3 text-sm focus:ring-2 focus:ring-amber-400 focus:outline-none" />
-        <button onclick="checkDraftMessage()" class="bg-amber-600 hover:bg-amber-700 text-white font-semibold px-6 py-3 rounded-xl transition">
-          Kiểm Tra Nháp
-        </button>
-      </div>
-      <div id="draftResult" class="hidden mt-4 p-4 rounded-xl text-sm"></div>
+      <div id="aiOutput" class="space-y-4 text-sm leading-relaxed text-slate-200 whitespace-pre-line"></div>
     </section>
 
-    <!-- 3. Kho Tình Huống Đã Học Hỏi -->
-    <section id="customBankSection" class="hidden bg-white rounded-2xl p-6 md:p-8 card-shadow border border-slate-200">
+    <!-- Kho tri thức cộng đồng đồng bộ trực tiếp từ GitHub -->
+    <section class="glass rounded-2xl p-5">
       <div class="flex items-center justify-between mb-4">
         <div>
-          <h2 class="text-xl font-bold text-rose-900">3. Kho Tình Huống Đã Học Hỏi Của Riêng Bạn</h2>
-          <p class="text-sm text-gray-600">Các tình huống mới bạn đã lưu lại để hệ thống ghi nhớ và xuất dữ liệu sang GitHub.</p>
+          <h3 class="text-sm font-bold text-slate-200">📚 Kho Tri Thức Tình Huống Đã Đồng Bộ (GitHub Cloud)</h3>
+          <p class="text-xs text-slate-400 mt-0.5">Tự động cập nhật trực tiếp từ file <code>data.json</code> trên kho GitHub</p>
         </div>
-        <button onclick="exportLearnedCases()" class="text-xs bg-slate-800 hover:bg-slate-900 text-white px-4 py-2 rounded-lg font-semibold transition">
-          Xuất File JSON Cập Nhật GitHub
+        <button onclick="loadKnowledgeFromGitHub()" class="px-3 py-1.5 rounded-lg bg-slate-800 hover:bg-slate-700 text-xs text-slate-300">
+          🔄 Làm mới
         </button>
       </div>
-      <div id="learnedList" class="space-y-3"></div>
-    </section>
-
-    <!-- 4. Từ Điển Ngôn Ngữ Phụ Nữ -->
-    <section>
-      <div class="mb-4">
-        <h2 class="text-xl font-bold text-rose-900">4. Từ Điển "Ngôn Ngữ Phụ Nữ" (Chạm vào thẻ để lật)</h2>
-        <p class="text-sm text-gray-600">Những câu nói quen thuộc của vợ và ý nghĩa thực sự đằng sau.</p>
-      </div>
-      <div class="grid md:grid-cols-3 gap-5">
-        <div class="flip-card" onclick="this.classList.toggle('flipped')">
-          <div class="flip-inner card-shadow">
-            <div class="flip-front bg-white border border-rose-100 text-center">
-              <span class="text-xs text-rose-600 font-semibold uppercase mb-2">Vợ nói</span>
-              <p class="text-lg font-bold text-gray-800">"Em không sao đâu. Tùy anh."</p>
-              <span class="text-xs text-gray-400 mt-4">Chạm để giải mã →</span>
-            </div>
-            <div class="flip-back bg-rose-900 text-white">
-              <span class="text-xs text-amber-300 font-semibold uppercase mb-1">Ẩn ý thực sự</span>
-              <p class="text-sm leading-relaxed">Em đang buồn hoặc thất vọng, nhưng không muốn phải dạy anh cách quan tâm. Hãy chủ động hỏi han nhẹ nhàng thay vì quay đi làm việc riêng.</p>
-            </div>
-          </div>
-        </div>
-
-        <div class="flip-card" onclick="this.classList.toggle('flipped')">
-          <div class="flip-inner card-shadow">
-            <div class="flip-front bg-white border border-rose-100 text-center">
-              <span class="text-xs text-rose-600 font-semibold uppercase mb-2">Vợ nói</span>
-              <p class="text-lg font-bold text-gray-800">"Em không cần quà đâu, tốn tiền lắm."</p>
-              <span class="text-xs text-gray-400 mt-4">Chạm để giải mã →</span>
-            </div>
-            <div class="flip-back bg-rose-900 text-white">
-              <span class="text-xs text-amber-300 font-semibold uppercase mb-1">Ẩn ý thực sự</span>
-              <p class="text-sm leading-relaxed">Em xót tiền chung của gia đình, nhưng vẫn rất mong một bất ngờ nhỏ tinh tế, vừa túi tiền để biết anh luôn nhớ đến ngày đặc biệt.</p>
-            </div>
-          </div>
-        </div>
-
-        <div class="flip-card" onclick="this.classList.toggle('flipped')">
-          <div class="flip-inner card-shadow">
-            <div class="flip-front bg-white border border-rose-100 text-center">
-              <span class="text-xs text-rose-600 font-semibold uppercase mb-2">Vợ nói</span>
-              <p class="text-lg font-bold text-gray-800">"Anh mãi vô tư vậy sao?"</p>
-              <span class="text-xs text-gray-400 mt-4">Chạm để giải mã →</span>
-            </div>
-            <div class="flip-back bg-rose-900 text-white">
-              <span class="text-xs text-amber-300 font-semibold uppercase mb-1">Ẩn ý thực sự</span>
-              <p class="text-sm leading-relaxed">Em đã gồng gánh mệt mỏi nhiều lần rồi. Đừng hứa suông nữa, hãy chứng minh bằng một hành động chủ động ngay hôm nay.</p>
-            </div>
-          </div>
-        </div>
+      <div id="knowledgeList" class="space-y-3 max-h-96 overflow-y-auto pr-1">
+        <p class="text-xs text-slate-400 italic">Đang tải dữ liệu từ GitHub...</p>
       </div>
     </section>
-
-    <!-- 5. Thử Thách 7 Ngày -->
-    <section class="bg-white rounded-2xl p-6 md:p-8 card-shadow border border-amber-100">
-      <h2 class="text-xl font-bold text-rose-900 mb-1">5. Thử Thách 7 Ngày Ghi Điểm Tinh Tế</h2>
-      <p class="text-sm text-gray-600 mb-5">Những hành động nhỏ giúp vợ không bao giờ cảm thấy phải "đòi hỏi" sự quan tâm.</p>
-      <div id="challengeList" class="space-y-3"></div>
-    </section>
-  </main>
-
-  <footer class="text-center text-xs text-gray-500 py-6 border-t border-gray-200/60">
-    Giải Mã Phụ Nữ 24/7 — Tác giả: <strong>Sandy Thảo Nguyên</strong> • Phiên bản 3.0.0 Pro
-  </footer>
+  </div>
 
   <script>
-    const offlinePresets = {
-      overload: {
-        subtext: "Vợ đang quá tải thể chất lẫn tinh thần vì phải tự xoay xở việc nhà và con cái một mình, cảm thấy thiếu sự đồng hành chủ động từ chồng.",
-        avoid: "Không thanh minh lý trí ('Chồng bận công việc mà', 'Chồng đâu có biết đâu'). Thanh minh lúc này khiến vợ thấy bạn chỉ lo bảo vệ bản thân.",
-        reply: "Chồng xin lỗi vợ, để vợ phải gồng gánh xoay xở một mình như vậy là lỗi ở chồng. Sáng giờ vợ mệt lắm đúng không, để chồng san sẻ với vợ nhé.",
-        action: "Âm thầm san sẻ ngay 1 đầu việc cụ thể (nhờ con lớn hỗ trợ đưa đón em hoặc đặt sẵn bữa ăn ấm bụng giao về nhà).",
-        loop: "Nếu vợ im lặng không trả lời tin nhắn: Đừng nhắn dồn dập. Hãy để vợ nghỉ ngơi và thực hiện đúng hành động đã định vào buổi tối."
-      },
-      pride: {
-        subtext: "Lòng tự trọng của một người phụ nữ tự chủ đang bị chạm tới. Vợ cảm thấy tự ái sâu sắc vì phải mở lời xin sự quan tâm từ chồng.",
-        avoid: "Tuyệt đối không dùng lời văn mẫu sáo rỗng, không hứa hẹn chung chung cho tương lai và không hỏi 'Vợ muốn ăn gì/cần gì?'.",
-        reply: "Vợ đừng bao giờ nghĩ vậy. Vợ không hề đòi hỏi gì cả, đó là quyền vợ xứng đáng được nhận mà chồng đã tệ khi không tự giác làm tròn. Chồng không hứa suông nữa, để chồng tự sửa từ những việc nhỏ nhất.",
-        action: "Tự đặt một món ăn/thức uống ấm hợp khẩu vị (ví dụ món chay thanh đạm), thanh toán trước và chỉ nhắn đúng 1 câu báo nhận hàng.",
-        loop: "Khi vợ nhận đồ ăn và nhắn 'Em ăn rồi, hết giận rồi': Dừng xin lỗi lặp lại, chuyển ngay sang sự ấm áp, vững chãi."
-      },
-      cycle: {
-        subtext: "Biến động hormone trước kỳ nhạy cảm làm ngưỡng chịu đựng căng thẳng giảm xuống, khiến vợ dễ tủi thân và dựng hàng rào phòng vệ.",
-        avoid: "Không tranh luận đúng sai, không tra hỏi nếu vợ đổi cách xưng hô hoặc bật chế độ tin nhắn tự hủy.",
-        reply: "Chồng thương vợ, sáng giờ vất vả rồi. Vợ nghỉ ngơi chút cho ấm người và đỡ mệt nhé.",
-        action: "Đặt một ly sữa hạt ấm, trà gừng mật ong hoặc cháo nóng giao tận tay vợ và cho vợ không gian yên tĩnh.",
-        loop: "Ghi chú lại chu kỳ của vợ để tháng sau chủ động quan tâm trước 2 ngày."
-      },
-      reconciled: {
-        subtext: "Vợ đã nguôi ngoai, mở lòng trở lại và đang cần cảm giác bình yên, vững chãi từ người đàn ông của mình.",
-        avoid: "Không xin lỗi lặp lại ('Sorry vợ'), không nhắc lại chuyện buồn buổi sáng và không kể lể khó khăn gây lo lắng.",
-        reply: "Nghe vợ nói vậy chồng nhẹ cả người, thương vợ nhiều lắm. Vợ ăn ngon miệng là chồng vui rồi. Vợ nghỉ ngơi chút cho khỏe nhé!",
-        action: "Giữ đúng lời hứa nhỏ vào buổi tối (nhờ con lớn hỗ trợ việc sáng mai) và nhắn 1 tin ấm áp trước giờ ngủ.",
-        loop: "Duy trì thói quen 21h mỗi tối chủ động hỏi lịch ngày mai của vợ con để chia việc trước."
-      },
-      daily: {
-        subtext: "Phụ nữ thường gửi tín hiệu gián tiếp để xem chồng có thực sự để tâm đến cảm xúc của mình hay không.",
-        avoid: "Không tiếp nhận câu nói theo nghĩa đen rồi bỏ qua hoặc nhảy vào dạy bảo cách giải quyết.",
-        reply: "Anh nghe giọng em hôm nay có vẻ hơi mệt. Có chuyện gì làm em suy nghĩ à, kể anh nghe với?",
-        action: "Dành 10 phút lắng nghe trọn vẹn, công nhận cảm xúc của vợ trước khi đưa ra bất kỳ lời khuyên nào.",
-        loop: "Nếu vợ kể chuyện công việc/bên ngoài: Đứng về phía vợ và công nhận sự vất vả của cô ấy trước tiên."
+    const REPO_OWNER = 'khuakhua';
+    const REPO_NAME = 'giaimaphunu';
+    const DATA_FILE_PATH = 'data.json';
+
+    window.addEventListener('DOMContentLoaded', () => {
+      const savedGemini = localStorage.getItem('GMPN_GEMINI_KEY') || '';
+      const savedGithub = localStorage.getItem('GMPN_GITHUB_TOKEN') || '';
+      document.getElementById('geminiKey').value = savedGemini;
+      document.getElementById('githubToken').value = savedGithub;
+      updateBadge(savedGithub);
+      loadKnowledgeFromGitHub();
+    });
+
+    function updateBadge(token) {
+      const badge = document.getElementById('syncStatusBadge');
+      if (token && token.trim().length > 10) {
+        badge.textContent = '🟢 Sẵn sàng Auto-Sync GitHub';
+        badge.className = 'text-xs px-2.5 py-1 rounded-full bg-emerald-500/15 text-emerald-300 border border-emerald-500/30';
+      } else {
+        badge.textContent = '⚪ Chưa nhập GitHub Token';
+        badge.className = 'text-xs px-2.5 py-1 rounded-full bg-slate-800 text-slate-400';
       }
-    };
-
-    const challenges = [
-      "Ngày 1: Kìm lại câu 'Lẽ ra em nên...' và thay bằng 'Anh hiểu cảm giác của em lúc đó'.",
-      "Ngày 2: Tự động đặt một món ăn/đồ uống ấm hợp khẩu vị vợ mà không hỏi trước.",
-      "Ngày 3: Khen một chi tiết cụ thể về sự chu đáo hoặc nỗ lực của vợ hôm nay.",
-      "Ngày 4: Chủ động nhắn hỏi lịch ngày mai của vợ con vào lúc 21h tối để chia việc.",
-      "Ngày 5: Lắng nghe vợ chia sẻ 10 phút mà không ngắt lời hay đưa ra lời khuyên lý trí.",
-      "Ngày 6: Cảm ơn vợ vì một việc thầm lặng cô ấy vẫn làm mỗi ngày cho gia đình.",
-      "Ngày 7: Tạo một bất ngờ nhỏ tinh tế giúp vợ có 1 tiếng nghỉ ngơi hoàn toàn."
-    ];
-
-    let lastAnalysis = null;
-
-    function saveApiKey() {
-      const key = document.getElementById('apiKeyInput').value.trim();
-      localStorage.setItem('gmpn_gemini_key', key);
-      alert(key ? 'Đã lưu Gemini API Key!' : 'Đã xóa API Key (sử dụng bộ giải mã tích hợp).');
     }
 
-    function fillSample(text, ctx) {
-      document.getElementById('wifeInput').value = text;
-      document.getElementById('contextSelect').value = ctx;
-      analyzeSituation();
+    function saveConfig() {
+      const gKey = document.getElementById('geminiKey').value.trim();
+      const ghToken = document.getElementById('githubToken').value.trim();
+      localStorage.setItem('GMPN_GEMINI_KEY', gKey);
+      localStorage.setItem('GMPN_GITHUB_TOKEN', ghToken);
+      updateBadge(ghToken);
+      alert('Đã lưu cấu hình thành công trên trình duyệt của bạn!');
+    }
+
+    function quickSample(text) {
+      document.getElementById('userInput').value = text;
+    }
+
+    function utf8ToBase64(str) {
+      return btoa(unescape(encodeURIComponent(str)));
+    }
+
+    function base64ToUtf8(str) {
+      return decodeURIComponent(escape(atob(str)));
+    }
+
+    async function loadKnowledgeFromGitHub() {
+      const listEl = document.getElementById('knowledgeList');
+      try {
+        const res = await fetch(`https://api.github.com/repos/${REPO_OWNER}/${REPO_NAME}/contents/${DATA_FILE_PATH}?t=${Date.now()}`);
+        if (!res.ok) {
+          listEl.innerHTML = '<p class="text-xs text-slate-400">Chưa có dữ liệu trên GitHub. Hãy nhập tình huống đầu tiên và bấm Giải Mã để hệ thống tự động khởi tạo!</p>';
+          return;
+        }
+        const fileData = await res.json();
+        const items = JSON.parse(base64ToUtf8(fileData.content));
+        if (!items.length) {
+          listEl.innerHTML = '<p class="text-xs text-slate-400">Kho tri thức đang trống.</p>';
+          return;
+        }
+        listEl.innerHTML = items.slice().reverse().map(item => `
+          <div class="p-3.5 rounded-xl bg-slate-900/80 border border-slate-800">
+            <div class="flex items-center justify-between text-xs text-pink-400 mb-1">
+              <span class="font-semibold">📌 ${escapeHtml(item.situation)}</span>
+              <span class="text-slate-500">${escapeHtml(item.date || '')}</span>
+            </div>
+            <p class="text-xs text-slate-300 whitespace-pre-line mt-1">${escapeHtml(item.analysis)}</p>
+          </div>
+        `).join('');
+      } catch (e) {
+        listEl.innerHTML = '<p class="text-xs text-slate-400">Đang sẵn sàng nhận tình huống mới để đồng bộ lên GitHub.</p>';
+      }
+    }
+
+    function escapeHtml(text) {
+      const div = document.createElement('div');
+      div.textContent = text;
+      return div.innerHTML;
+    }
+
+    async function pushEntryToGitHub(newEntry) {
+      const token = document.getElementById('githubToken').value.trim();
+      const statusEl = document.getElementById('pushResultMsg');
+      if (!token) {
+        statusEl.textContent = '⚠️ Chưa có GitHub Token nên chưa đẩy lên Cloud';
+        statusEl.className = 'text-xs text-amber-400';
+        return;
+      }
+
+      statusEl.textContent = '⏳ Đang tự động đồng bộ lên GitHub...';
+      statusEl.className = 'text-xs text-sky-400';
+
+      try {
+        const apiUrl = `https://api.github.com/repos/${REPO_OWNER}/${REPO_NAME}/contents/${DATA_FILE_PATH}`;
+        let currentItems = [];
+        let fileSha = null;
+
+        const getRes = await fetch(`${apiUrl}?t=${Date.now()}`, {
+          headers: { 'Authorization': `Bearer ${token}`, 'Accept': 'application/vnd.github+json' }
+        });
+
+        if (getRes.ok) {
+          const existing = await getRes.json();
+          fileSha = existing.sha;
+          try {
+            currentItems = JSON.parse(base64ToUtf8(existing.content));
+          } catch (_) {
+            currentItems = [];
+          }
+        }
+
+        currentItems.push(newEntry);
+
+        const bodyPayload = {
+          message: `Auto-sync tình huống mới (${newEntry.date})`,
+          content: utf8ToBase64(JSON.stringify(currentItems, null, 2)),
+          branch: 'main'
+        };
+        if (fileSha) bodyPayload.sha = fileSha;
+
+        const putRes = await fetch(apiUrl, {
+          method: 'PUT',
+          headers: {
+            'Authorization': `Bearer ${token}`,
+            'Accept': 'application/vnd.github+json',
+            'Content-Type': 'application/json'
+          },
+          body: JSON.stringify(bodyPayload)
+        });
+
+        if (!putRes.ok) {
+          const errData = await putRes.json();
+          throw new Error(errData.message || 'Lỗi quyền ghi GitHub');
+        }
+
+        statusEl.textContent = '✅ Đã tự động lưu thẳng lên GitHub!';
+        statusEl.className = 'text-xs text-emerald-400 font-semibold';
+        loadKnowledgeFromGitHub();
+      } catch (err) {
+        statusEl.textContent = '❌ Lỗi đồng bộ GitHub: ' + err.message;
+        statusEl.className = 'text-xs text-rose-400';
+      }
     }
 
     async function analyzeSituation() {
-      const input = document.getElementById('wifeInput').value.trim();
-      const ctx = document.getElementById('contextSelect').value;
-      if (!input) {
-        alert('Vui lòng nhập câu nói hoặc tình huống của vợ trước nhé!');
-        return;
-      }
+      const apiKey = document.getElementById('geminiKey').value.trim();
+      const input = document.getElementById('userInput').value.trim();
+      if (!apiKey) { alert('Vui lòng nhập Google Gemini API Key trước!'); return; }
+      if (!input) { alert('Vui lòng nhập nội dung tình huống hoặc tin nhắn!'); return; }
 
-      const apiKey = localStorage.getItem('gmpn_gemini_key');
       const btn = document.getElementById('analyzeBtn');
-      btn.textContent = 'Đang phân tích...';
       btn.disabled = true;
+      btn.textContent = '⏳ Đang giải mã tâm lý...';
 
-      let result = offlinePresets[ctx] || offlinePresets.daily;
+      const prompt = `Bạn là chuyên gia tâm lý hôn nhân của hệ thống "Giải Mã Phụ Nữ 24/7" (Tác giả: Sandy Thảo Nguyên). Hãy phân tích ngắn gọn, thực tế, sâu sắc tình huống sau của người phụ nữ theo đúng 3 mục:
+1. Giải mã ẩn ý cảm xúc bên dưới (Subtext)
+2. Điểm lệch pha trong giao tiếp cần tuyệt đối tránh
+3. Gợi ý 1-2 mẫu câu phản hồi tự nhiên & 1 hành động cụ thể thiết thực
 
-      if (apiKey) {
-        try {
-          const prompt = `Bạn là chuyên gia tâm lý hôn nhân của chương trình 'Giải Mã Phụ Nữ 24/7' (Tác giả: Sandy Thảo Nguyên). Phân tích câu nói của vợ: "${input}" trong ngữ cảnh "${ctx}". Trả về JSON thuần túy gồm 5 khóa: subtext, avoid, reply, action, loop (tiếng Việt ngắn gọn, thực chiến, nâng niu lòng tự trọng của vợ).`;
-          const resp = await fetch(`https://generativelanguage.googleapis.com/v1beta/models/gemini-2.5-flash:generateContent?key=${apiKey}`, {
-            method: 'POST',
-            headers: { 'Content-Type': 'application/json' },
-            body: JSON.stringify({ contents: [{ parts: [{ text: prompt }] }] })
+Tình huống: "${input}"`;
+
+      try {
+        const res = await fetch(`https://generativelanguage.googleapis.com/v1beta/models/gemini-2.5-flash:generateContent?key=${apiKey}`, {
+          method: 'POST',
+          headers: { 'Content-Type': 'application/json' },
+          body: JSON.stringify({ contents: [{ parts: [{ text: prompt }] }] })
+        });
+        const data = await res.json();
+        const reply = data?.candidates?.[0]?.content?.parts?.[0]?.text || 'Không nhận được phản hồi từ AI.';
+
+        document.getElementById('resultBox').classList.remove('hidden');
+        document.getElementById('aiOutput').textContent = reply;
+
+        if (document.getElementById('autoPushToggle').checked) {
+          const nowStr = new Date().toLocaleString('vi-VN');
+          await pushEntryToGitHub({
+            date: nowStr,
+            situation: input,
+            analysis: reply
           });
-          const data = await resp.json();
-          const rawText = data.candidates?.[0]?.content?.parts?.[0]?.text || '';
-          const jsonMatch = rawText.match(/\{[\s\S]*\}/);
-          if (jsonMatch) {
-            result = JSON.parse(jsonMatch[0]);
-          }
-        } catch (e) {
-          console.warn('Fallback to offline preset:', e);
         }
-      }
-
-      lastAnalysis = { trigger_phrase: input, context: ctx, ...result, saved_at: new Date().toLocaleString('vi-VN') };
-      document.getElementById('resSubtext').textContent = result.subtext;
-      document.getElementById('resAvoid').textContent = result.avoid;
-      document.getElementById('resReply').textContent = result.reply;
-      document.getElementById('resAction').textContent = result.action;
-      document.getElementById('resLoop').textContent = result.loop;
-      document.getElementById('resultBox').classList.remove('hidden');
-
-      btn.textContent = 'Giải Mã Ngay';
-      btn.disabled = false;
-    }
-
-    function saveCaseToLoop() {
-      if (!lastAnalysis) return;
-      const list = JSON.parse(localStorage.getItem('gmpn_learned_cases') || '[]');
-      list.unshift(lastAnalysis);
-      localStorage.setItem('gmpn_learned_cases', JSON.stringify(list));
-      renderLearnedCases();
-      alert('Đã lưu tình huống này vào Kho Học Hỏi cá nhân!');
-    }
-
-    function renderLearnedCases() {
-      const list = JSON.parse(localStorage.getItem('gmpn_learned_cases') || '[]');
-      const sec = document.getElementById('customBankSection');
-      const container = document.getElementById('learnedList');
-      if (list.length === 0) {
-        sec.classList.add('hidden');
-        return;
-      }
-      sec.classList.remove('hidden');
-      container.innerHTML = list.map((item) => `
-        <div class="p-4 rounded-xl bg-slate-50 border border-slate-200 text-sm">
-          <div class="flex justify-between text-xs text-slate-500 mb-1">
-            <span>Nhóm: <strong>${item.context}</strong></span>
-            <span>${item.saved_at}</span>
-          </div>
-          <p class="font-semibold text-rose-900 mb-1">"${item.trigger_phrase}"</p>
-          <p class="text-slate-700"><strong>Câu nhắn chuẩn:</strong> ${item.reply}</p>
-        </div>
-      `).join('');
-    }
-
-    function exportLearnedCases() {
-      const list = JSON.parse(localStorage.getItem('gmpn_learned_cases') || '[]');
-      const blob = new Blob([JSON.stringify({ exported_at: new Date().toISOString(), learned_cases: list }, null, 2)], { type: 'application/json' });
-      const url = URL.createObjectURL(blob);
-      const a = document.createElement('a');
-      a.href = url;
-      a.download = 'learned_cases_update.json';
-      a.click();
-    }
-
-    function checkDraftMessage() {
-      const draft = document.getElementById('draftInput').value.trim();
-      const box = document.getElementById('draftResult');
-      if (!draft) return;
-
-      const lower = draft.toLowerCase();
-      const warnings = [];
-      if (lower.includes('sorry') || lower.includes('xin lỗi')) {
-        warnings.push("• Có từ 'xin lỗi / sorry': Nếu vợ đã hạ hỏa, việc xin lỗi lặp lại dễ nhắc lại chuyện buồn.");
-      }
-      if (lower.includes('đi lòng vòng') || lower.includes('khó khăn') || lower.includes('mệt quá')) {
-        warnings.push("• Có yếu tố kể lể bấp bênh/mệt mỏi: Dễ làm vợ thêm lo lắng thay vì cảm thấy vững chãi.");
-      }
-      if (lower.includes('đâu có') || lower.includes('tại vì') || lower.includes('do ')) {
-        warnings.push("• Có dấu hiệu thanh minh lý trí: Dễ làm vợ cảm thấy không được thấu hiểu.");
-      }
-      if (lower.includes('hết giận chưa')) {
-        warnings.push("• Câu hỏi 'hết giận chưa?' dễ tạo áp lực bắt vợ phải trả lời khi cảm xúc chưa lắng hẳn.");
-      }
-
-      box.classList.remove('hidden', 'bg-rose-50', 'text-rose-900', 'border-rose-200', 'bg-emerald-50', 'text-emerald-900', 'border-emerald-200');
-      if (warnings.length > 0) {
-        box.classList.add('bg-rose-50', 'text-rose-900', 'border', 'border-rose-200');
-        box.innerHTML = `<strong>⚠️ Cảnh báo điểm lệch pha:</strong><br>${warnings.join('<br>')}<br><span class="text-xs mt-2 inline-block">Gợi ý: Hãy rút gọn, giữ tông ấm áp, chủ động và khẳng định sự quan tâm.</span>`;
-      } else {
-        box.classList.add('bg-emerald-50', 'text-emerald-900', 'border', 'border-emerald-200');
-        box.innerHTML = `<strong>✅ Tin nhắn an toàn & ấm áp:</strong> Câu chữ tự nhiên, không chứa từ khóa gây tự ái hay lo âu. Bạn có thể bấm gửi!`;
+      } catch (e) {
+        alert('Lỗi kết nối Gemini API: ' + e.message);
+      } finally {
+        btn.disabled = false;
+        btn.textContent = '🔍 Giải Mã & Tự Động Cập Nhật';
       }
     }
-
-    function copyReply() {
-      const text = document.getElementById('resReply').textContent;
-      navigator.clipboard.writeText(text);
-      alert('Đã sao chép câu nhắn! Nhớ điều chỉnh xưng hô tự nhiên trước khi gửi nhé.');
-    }
-
-    function renderChallenges() {
-      const saved = JSON.parse(localStorage.getItem('gmpn_challenges') || '{}');
-      const container = document.getElementById('challengeList');
-      container.innerHTML = challenges.map((item, idx) => `
-        <label class="flex items-center gap-3 p-3 rounded-xl border border-gray-100 hover:bg-amber-50/40 cursor-pointer transition">
-          <input type="checkbox" ${saved[idx] ? 'checked' : ''} onchange="toggleChallenge(${idx}, this.checked)" class="w-4 h-4 accent-rose-800 rounded" />
-          <span class="text-sm ${saved[idx] ? 'line-through text-gray-400' : 'text-gray-700'}">${item}</span>
-        </label>
-      `).join('');
-    }
-
-    function toggleChallenge(idx, checked) {
-      const saved = JSON.parse(localStorage.getItem('gmpn_challenges') || '{}');
-      saved[idx] = checked;
-      localStorage.setItem('gmpn_challenges', JSON.stringify(saved));
-      renderChallenges();
-    }
-
-    document.getElementById('apiKeyInput').value = localStorage.getItem('gmpn_gemini_key') || '';
-    renderChallenges();
-    renderLearnedCases();
   </script>
 </body>
 </html>
