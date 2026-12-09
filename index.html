@@ -3,7 +3,7 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Giải Mã Phụ Nữ 24/7 — Trợ Lý Thấu Cảm Dành Cho Đàn Ông (v3.5 Auto-Sync)</title>
+  <title>Giải Mã Phụ Nữ 24/7 — Trợ Lý Thấu Cảm Dành Cho Đàn Ông (v3.6 Pro)</title>
   <script src="https://cdn.tailwindcss.com"></script>
   <link href="https://fonts.googleapis.com/css2?family=Be+Vietnam+Pro:wght@400;500;600;700&display=swap" rel="stylesheet">
   <style>
@@ -18,7 +18,7 @@
     <!-- Header -->
     <header class="text-center mb-8">
       <div class="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-pink-500/10 border border-pink-500/30 text-pink-300 text-xs font-medium mb-3">
-        <span>✨ Phiên bản v3.5 Pro — Tự Động Đồng Bộ GitHub Cloud</span>
+        <span>✨ Phiên bản v3.6 Pro — Đọc Ảnh Chat & Tự Động Đồng Bộ GitHub</span>
       </div>
       <h1 class="text-2xl md:text-4xl font-bold bg-gradient-to-r from-pink-400 via-purple-300 to-indigo-400 bg-clip-text text-transparent">
         Giải Mã Phụ Nữ 24/7
@@ -51,7 +51,7 @@
       <div class="flex flex-wrap items-center justify-between gap-2 mt-3">
         <label class="inline-flex items-center gap-2 text-xs text-slate-300 cursor-pointer">
           <input id="autoPushToggle" type="checkbox" checked class="rounded text-pink-500 focus:ring-0" />
-          <span>Tự động đẩy lên GitHub ngay sau khi giải mã xong (không cần bấm lưu thủ công)</span>
+          <span>Tự động đẩy lên GitHub ngay sau khi giải mã thành công</span>
         </label>
         <button onclick="saveConfig()" class="px-4 py-1.5 rounded-xl bg-slate-800 hover:bg-slate-700 text-xs font-medium text-pink-300 border border-pink-500/30 transition">
           Lưu Cấu Hình
@@ -59,12 +59,25 @@
       </div>
     </section>
 
-    <!-- Khu vực nhập tình huống -->
+    <!-- Khu vực nhập tình huống & tải ảnh -->
     <section class="glass rounded-2xl p-5 mb-6">
-      <label class="block text-sm font-semibold text-slate-200 mb-2">
-        💬 Nhập tin nhắn, lời nói hoặc động thái mới của cô ấy:
-      </label>
-      <textarea id="userInput" rows="4" placeholder="Ví dụ: Vợ nhắn 'Em không sao đâu, anh cứ làm việc tiếp đi' hoặc kể lại tình huống vừa xảy ra..." class="w-full p-3.5 rounded-xl bg-slate-900/90 border border-slate-700 text-sm text-slate-100 focus:outline-none focus:border-pink-500"></textarea>
+      <div class="flex flex-wrap items-center justify-between gap-2 mb-2">
+        <label class="text-sm font-semibold text-slate-200">
+          💬 Nhập tin nhắn, lời nói hoặc tải ảnh chụp màn hình đoạn chat:
+        </label>
+        <label class="cursor-pointer inline-flex items-center gap-1.5 px-3 py-1.5 rounded-xl bg-slate-800 hover:bg-slate-700 text-xs text-pink-300 border border-pink-500/30 transition">
+          <span>🖼️ Chọn ảnh chụp tin nhắn</span>
+          <input id="chatImageInput" type="file" accept="image/*" class="hidden" onchange="handleImageUpload(event)" />
+        </label>
+      </div>
+
+      <!-- Xem trước ảnh tải lên -->
+      <div id="imagePreviewBox" class="hidden mb-3 relative inline-block">
+        <img id="imagePreview" class="max-h-48 rounded-xl border border-slate-700" />
+        <button onclick="clearImage()" class="absolute -top-2 -right-2 w-6 h-6 rounded-full bg-rose-600 text-white text-xs font-bold shadow">✕</button>
+      </div>
+
+      <textarea id="userInput" rows="3" placeholder="Nhập thêm bối cảnh hoặc câu nói của vợ (có thể để trống nếu đã chọn ảnh chụp tin nhắn)..." class="w-full p-3.5 rounded-xl bg-slate-900/90 border border-slate-700 text-sm text-slate-100 focus:outline-none focus:border-pink-500"></textarea>
 
       <div class="flex flex-wrap items-center justify-between gap-3 mt-4">
         <div class="flex flex-wrap gap-2">
@@ -111,6 +124,8 @@
     const REPO_OWNER = 'khuakhua';
     const REPO_NAME = 'giaimaphunu';
     const DATA_FILE_PATH = 'data.json';
+    let uploadedImageBase64 = null;
+    let uploadedImageMime = 'image/jpeg';
 
     window.addEventListener('DOMContentLoaded', () => {
       const savedGemini = localStorage.getItem('GMPN_GEMINI_KEY') || '';
@@ -120,6 +135,26 @@
       updateBadge(savedGithub);
       loadKnowledgeFromGitHub();
     });
+
+    function handleImageUpload(event) {
+      const file = event.target.files[0];
+      if (!file) return;
+      uploadedImageMime = file.type || 'image/jpeg';
+      const reader = new FileReader();
+      reader.onload = (e) => {
+        const dataUrl = e.target.result;
+        uploadedImageBase64 = dataUrl.split(',')[1];
+        document.getElementById('imagePreview').src = dataUrl;
+        document.getElementById('imagePreviewBox').classList.remove('hidden');
+      };
+      reader.readAsDataURL(file);
+    }
+
+    function clearImage() {
+      uploadedImageBase64 = null;
+      document.getElementById('chatImageInput').value = '';
+      document.getElementById('imagePreviewBox').classList.add('hidden');
+    }
 
     function updateBadge(token) {
       const badge = document.getElementById('syncStatusBadge');
@@ -213,6 +248,8 @@
           fileSha = existing.sha;
           try {
             currentItems = JSON.parse(base64ToUtf8(existing.content));
+            // Lọc bỏ các bản ghi lỗi cũ nếu có
+            currentItems = currentItems.filter(it => it.analysis && !it.analysis.startsWith('Không nhận được phản hồi'));
           } catch (_) {
             currentItems = [];
           }
@@ -251,31 +288,49 @@
       }
     }
 
+    async function callGeminiWithFallback(apiKey, parts) {
+      const models = ['gemini-2.5-flash', 'gemini-2.0-flash', 'gemini-1.5-flash'];
+      let lastError = '';
+
+      for (const model of models) {
+        const res = await fetch(`https://generativelanguage.googleapis.com/v1beta/models/${model}:generateContent?key=${encodeURIComponent(apiKey)}`, {
+          method: 'POST',
+          headers: { 'Content-Type': 'application/json' },
+          body: JSON.stringify({ contents: [{ parts }] })
+        });
+        const data = await res.json();
+        if (res.ok && data?.candidates?.[0]?.content?.parts?.[0]?.text) {
+          return data.candidates[0].content.parts[0].text;
+        }
+        lastError = data?.error?.message || `HTTP ${res.status} (${model})`;
+      }
+      throw new Error(lastError);
+    }
+
     async function analyzeSituation() {
       const apiKey = document.getElementById('geminiKey').value.trim();
       const input = document.getElementById('userInput').value.trim();
       if (!apiKey) { alert('Vui lòng nhập Google Gemini API Key trước!'); return; }
-      if (!input) { alert('Vui lòng nhập nội dung tình huống hoặc tin nhắn!'); return; }
+      if (!input && !uploadedImageBase64) { alert('Vui lòng nhập nội dung tình huống hoặc chọn ảnh chụp tin nhắn!'); return; }
 
       const btn = document.getElementById('analyzeBtn');
       btn.disabled = true;
       btn.textContent = '⏳ Đang giải mã tâm lý...';
 
-      const prompt = `Bạn là chuyên gia tâm lý hôn nhân của hệ thống "Giải Mã Phụ Nữ 24/7" (Tác giả: Sandy Thảo Nguyên). Hãy phân tích ngắn gọn, thực tế, sâu sắc tình huống sau của người phụ nữ theo đúng 3 mục:
+      const prompt = `Bạn là chuyên gia tâm lý hôn nhân của hệ thống "Giải Mã Phụ Nữ 24/7" (Tác giả: Sandy Thảo Nguyên). Hãy phân tích ngắn gọn, thực tế, sâu sắc tình huống hoặc ảnh chụp màn hình đoạn chat sau theo đúng 3 mục:
 1. Giải mã ẩn ý cảm xúc bên dưới (Subtext)
 2. Điểm lệch pha trong giao tiếp cần tuyệt đối tránh
 3. Gợi ý 1-2 mẫu câu phản hồi tự nhiên & 1 hành động cụ thể thiết thực
 
-Tình huống: "${input}"`;
+Ghi chú/Tình huống kèm theo: "${input || 'Phân tích tin nhắn trong ảnh chụp màn hình đính kèm'}"`;
+
+      const parts = [{ text: prompt }];
+      if (uploadedImageBase64) {
+        parts.push({ inline_data: { mime_type: uploadedImageMime, data: uploadedImageBase64 } });
+      }
 
       try {
-        const res = await fetch(`https://generativelanguage.googleapis.com/v1beta/models/gemini-2.5-flash:generateContent?key=${apiKey}`, {
-          method: 'POST',
-          headers: { 'Content-Type': 'application/json' },
-          body: JSON.stringify({ contents: [{ parts: [{ text: prompt }] }] })
-        });
-        const data = await res.json();
-        const reply = data?.candidates?.[0]?.content?.parts?.[0]?.text || 'Không nhận được phản hồi từ AI.';
+        const reply = await callGeminiWithFallback(apiKey, parts);
 
         document.getElementById('resultBox').classList.remove('hidden');
         document.getElementById('aiOutput').textContent = reply;
@@ -284,12 +339,15 @@ Tình huống: "${input}"`;
           const nowStr = new Date().toLocaleString('vi-VN');
           await pushEntryToGitHub({
             date: nowStr,
-            situation: input,
+            situation: input || '[Phân tích từ ảnh chụp màn hình tin nhắn]',
             analysis: reply
           });
         }
       } catch (e) {
-        alert('Lỗi kết nối Gemini API: ' + e.message);
+        document.getElementById('resultBox').classList.remove('hidden');
+        document.getElementById('pushResultMsg').textContent = '⚠️ Chưa lưu vì API Key đang báo lỗi';
+        document.getElementById('pushResultMsg').className = 'text-xs text-amber-400';
+        document.getElementById('aiOutput').textContent = 'Chi tiết lỗi từ Google Gemini API:\n' + e.message + '\n\n👉 Gợi ý kiểm tra: Hãy chắc chắn bạn đã copy đủ chuỗi mã AIzaSy... không dính khoảng trắng ở đầu hoặc cuối.';
       } finally {
         btn.disabled = false;
         btn.textContent = '🔍 Giải Mã & Tự Động Cập Nhật';
