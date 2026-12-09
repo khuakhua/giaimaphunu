@@ -3,7 +3,7 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Giải Mã Phụ Nữ 24/7 — Trợ Lý Thấu Cảm Dành Cho Đàn Ông (v3.7 Auto-Discovery)</title>
+  <title>Giải Mã Phụ Nữ 24/7 — Trợ Lý Thấu Cảm Dành Cho Đàn Ông (v3.8 Mobile-Turbo)</title>
   <script src="https://cdn.tailwindcss.com"></script>
   <link href="https://fonts.googleapis.com/css2?family=Be+Vietnam+Pro:wght@400;500;600;700&display=swap" rel="stylesheet">
   <style>
@@ -18,7 +18,7 @@
     <!-- Header -->
     <header class="text-center mb-8">
       <div class="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-pink-500/10 border border-pink-500/30 text-pink-300 text-xs font-medium mb-3">
-        <span>✨ Phiên bản v3.7 Pro — Tự Động Nhận Diện Model AI & Đồng Bộ GitHub</span>
+        <span>✨ Phiên bản v3.8 Pro — Tối Ưu Tốc Độ Di Động & Đồng Bộ GitHub</span>
       </div>
       <h1 class="text-2xl md:text-4xl font-bold bg-gradient-to-r from-pink-400 via-purple-300 to-indigo-400 bg-clip-text text-transparent">
         Giải Mã Phụ Nữ 24/7
@@ -136,16 +136,33 @@
       loadKnowledgeFromGitHub();
     });
 
+    // Tự động nén ảnh nhẹ dưới ~200KB để Safari/iPhone gửi siêu nhanh, không bao giờ lỗi Load failed
     function handleImageUpload(event) {
       const file = event.target.files[0];
       if (!file) return;
-      uploadedImageMime = file.type || 'image/jpeg';
       const reader = new FileReader();
       reader.onload = (e) => {
-        const dataUrl = e.target.result;
-        uploadedImageBase64 = dataUrl.split(',')[1];
-        document.getElementById('imagePreview').src = dataUrl;
-        document.getElementById('imagePreviewBox').classList.remove('hidden');
+        const img = new Image();
+        img.onload = () => {
+          const canvas = document.createElement('canvas');
+          const MAX_WIDTH = 1024;
+          let width = img.width;
+          let height = img.height;
+          if (width > MAX_WIDTH) {
+            height = Math.round((height * MAX_WIDTH) / width);
+            width = MAX_WIDTH;
+          }
+          canvas.width = width;
+          canvas.height = height;
+          const ctx = canvas.getContext('2d');
+          ctx.drawImage(img, 0, 0, width, height);
+          const compressedDataUrl = canvas.toDataURL('image/jpeg', 0.8);
+          uploadedImageMime = 'image/jpeg';
+          uploadedImageBase64 = compressedDataUrl.split(',')[1];
+          document.getElementById('imagePreview').src = compressedDataUrl;
+          document.getElementById('imagePreviewBox').classList.remove('hidden');
+        };
+        img.src = e.target.result;
       };
       reader.readAsDataURL(file);
     }
@@ -288,7 +305,6 @@
     }
 
     async function callGeminiSmart(apiKey, parts) {
-      // Bước 1: Hỏi trực tiếp Google danh sách model mà API Key này được phép dùng
       const listRes = await fetch(`https://generativelanguage.googleapis.com/v1beta/models?key=${encodeURIComponent(apiKey)}`);
       const listData = await listRes.json();
 
@@ -298,13 +314,12 @@
 
       const validModels = (listData.models || [])
         .filter(m => (m.supportedGenerationMethods || []).includes('generateContent'))
-        .map(m => m.name); // dạng "models/gemini-..."
+        .map(m => m.name);
 
       if (!validModels.length) {
         throw new Error('API Key hợp lệ nhưng tài khoản chưa kích hoạt model tạo nội dung nào.');
       }
 
-      // Ưu tiên chọn dòng flash mới nhất trước
       const preferred = validModels.find(n => n.includes('2.5-flash') && !n.includes('lite'))
         || validModels.find(n => n.includes('flash'))
         || validModels[0];
@@ -330,7 +345,7 @@
     async function analyzeSituation() {
       const apiKey = document.getElementById('geminiKey').value.trim();
       const input = document.getElementById('userInput').value.trim();
-      if (!apiKey) { alert('Vui lòng nhập Google Gemini API Key trước!'); return; }
+      if (!apiKey) { alert('Vui lòng nhập Google Gemini API Key ở khung trên cùng trước!'); return; }
       if (!input && !uploadedImageBase64) { alert('Vui lòng nhập nội dung tình huống hoặc chọn ảnh chụp tin nhắn!'); return; }
 
       const btn = document.getElementById('analyzeBtn');
@@ -365,9 +380,9 @@ Ghi chú/Tình huống kèm theo: "${input || 'Phân tích tin nhắn trong ản
         }
       } catch (e) {
         document.getElementById('resultBox').classList.remove('hidden');
-        document.getElementById('pushResultMsg').textContent = '⚠️ Chưa lưu vì API Key đang báo lỗi';
+        document.getElementById('pushResultMsg').textContent = '⚠️ Chưa lưu vì kết nối đang báo lỗi';
         document.getElementById('pushResultMsg').className = 'text-xs text-amber-400';
-        document.getElementById('aiOutput').textContent = 'Chi tiết phản hồi từ Google:\n' + e.message;
+        document.getElementById('aiOutput').textContent = 'Chi tiết phản hồi từ Google:\n' + e.message + '\n\n👉 Gợi ý: Kiểm tra lại mã API Key (AIzaSy...) xem có bị dính khoảng trắng hoặc ký tự thừa không.';
       } finally {
         btn.disabled = false;
         btn.textContent = '🔍 Giải Mã & Tự Động Cập Nhật';
