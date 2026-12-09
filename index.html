@@ -2,198 +2,240 @@
 <html lang="vi">
 <head>
   <meta charset="UTF-8" />
-  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Giải Mã Phụ Nữ 24/7 — Global Edition (v5.5 Multilingual)</title>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
+  <title>Giải Mã Phụ Nữ 24/7 — Trợ Lý Thấu Cảm Đa Thiết Bị (v6.1 Omni-Device)</title>
   <script src="https://cdn.tailwindcss.com"></script>
   <link href="https://fonts.googleapis.com/css2?family=Be+Vietnam+Pro:wght@400;500;600;700&family=Noto+Sans+TC:wght@400;500;700&family=Noto+Sans+JP:wght@400;500;700&family=Noto+Sans+KR:wght@400;500;700&display=swap" rel="stylesheet">
   <style>
-    body { font-family: 'Be Vietnam Pro', 'Noto Sans TC', 'Noto Sans JP', 'Noto Sans KR', sans-serif; background: #0f172a; color: #f8fafc; }
-    .glass { background: rgba(30, 41, 59, 0.78); backdrop-filter: blur(12px); border: 1px solid rgba(148, 163, 184, 0.16); }
-    .gradient-btn { background: linear-gradient(135deg, #ec4899 0%, #8b5cf6 100%); }
-    .gradient-btn:hover { opacity: 0.92; }
-    .sos-btn { background: linear-gradient(135deg, #f43f5e 0%, #fb923c 100%); }
+    body {
+      font-family: 'Be Vietnam Pro', 'Noto Sans TC', 'Noto Sans JP', 'Noto Sans KR', sans-serif;
+      background: radial-gradient(circle at top right, #1e1b4b 0%, #090d16 45%, #060911 100%);
+      color: #f8fafc;
+      -webkit-tap-highlight-color: transparent;
+    }
+    .luxury-card {
+      background: rgba(17, 24, 39, 0.72);
+      backdrop-filter: blur(16px);
+      -webkit-backdrop-filter: blur(16px);
+      border: 1px solid rgba(244, 114, 182, 0.14);
+      box-shadow: 0 10px 30px -10px rgba(0, 0, 0, 0.55);
+    }
+    .sticky-topbar {
+      background: rgba(9, 13, 22, 0.85);
+      backdrop-filter: blur(18px);
+      -webkit-backdrop-filter: blur(18px);
+      border-bottom: 1px solid rgba(255, 255, 255, 0.07);
+    }
+    .rose-gold-btn {
+      background: linear-gradient(135deg, #e11d48 0%, #db2777 50%, #9333ea 100%);
+      box-shadow: 0 8px 20px -6px rgba(225, 29, 72, 0.45);
+    }
+    .rose-gold-btn:active { transform: scale(0.98); }
+    .coral-sos-btn {
+      background: linear-gradient(135deg, #f97316 0%, #e11d48 100%);
+      box-shadow: 0 8px 20px -6px rgba(249, 115, 22, 0.4);
+    }
+    .coral-sos-btn:active { transform: scale(0.98); }
   </style>
 </head>
-<body class="min-h-screen pb-16">
-  <div class="max-w-4xl mx-auto px-4 pt-5">
-    <!-- Thanh chọn 5 ngôn ngữ quốc tế -->
-    <div class="flex flex-wrap items-center justify-between gap-2 mb-4 pb-3 border-b border-slate-800/80">
-      <div class="flex flex-wrap items-center gap-1.5">
-        <button onclick="setLanguage('vi')" id="lang-vi" class="px-2.5 py-1 rounded-lg text-xs font-semibold bg-pink-500/25 text-pink-200 border border-pink-500/40">🇻🇳 Tiếng Việt</button>
-        <button onclick="setLanguage('tw')" id="lang-tw" class="px-2.5 py-1 rounded-lg text-xs font-medium bg-slate-800/90 text-slate-300 border border-slate-700 hover:border-pink-500/40">🇹🇼 繁體中文</button>
-        <button onclick="setLanguage('en')" id="lang-en" class="px-2.5 py-1 rounded-lg text-xs font-medium bg-slate-800/90 text-slate-300 border border-slate-700 hover:border-pink-500/40">🇺🇸 English</button>
-        <button onclick="setLanguage('ja')" id="lang-ja" class="px-2.5 py-1 rounded-lg text-xs font-medium bg-slate-800/90 text-slate-300 border border-slate-700 hover:border-pink-500/40">🇯🇵 日本語</button>
-        <button onclick="setLanguage('ko')" id="lang-ko" class="px-2.5 py-1 rounded-lg text-xs font-medium bg-slate-800/90 text-slate-300 border border-slate-700 hover:border-pink-500/40">🇰🇷 한국어</button>
+<body class="min-h-screen pb-20">
+
+  <!-- Thanh điều hướng ghim cố định trên cùng -->
+  <nav class="sticky top-0 z-50 sticky-topbar px-3 py-2.5">
+    <div class="max-w-3xl mx-auto flex items-center justify-between gap-2">
+      <div class="flex items-center gap-1 bg-slate-900/90 p-1 rounded-full border border-slate-800">
+        <button onclick="setLanguage('vi')" id="lang-vi" title="Tiếng Việt" class="px-2.5 py-1 rounded-full text-xs font-semibold bg-pink-500/25 text-pink-200 border border-pink-500/40 transition">🇻🇳 VI</button>
+        <button onclick="setLanguage('tw')" id="lang-tw" title="繁體中文 (台灣)" class="px-2.5 py-1 rounded-full text-xs font-medium text-slate-400 hover:text-white transition">🇹🇼 繁中</button>
+        <button onclick="setLanguage('en')" id="lang-en" title="English" class="px-2.5 py-1 rounded-full text-xs font-medium text-slate-400 hover:text-white transition">🇺🇸 EN</button>
+        <button onclick="setLanguage('ja')" id="lang-ja" title="日本語" class="px-2.5 py-1 rounded-full text-xs font-medium text-slate-400 hover:text-white transition">🇯🇵 JP</button>
+        <button onclick="setLanguage('ko')" id="lang-ko" title="한국어" class="px-2.5 py-1 rounded-full text-xs font-medium text-slate-400 hover:text-white transition">🇰🇷 KR</button>
       </div>
-      <div class="flex items-center gap-2">
-        <span id="syncStatusBadge" class="text-xs px-2.5 py-1 rounded-full bg-slate-800 text-slate-400">Chưa cấu hình</span>
-        <button onclick="togglePanel('tuviBridgePanel')" id="btnTuvi" class="px-2.5 py-1 rounded-lg bg-indigo-500/15 hover:bg-indigo-500/25 text-xs text-indigo-300 border border-indigo-500/30">🔮 Tử Vi & Hồ sơ</button>
-        <button onclick="togglePanel('settingsPanel')" id="btnSettings" class="px-2.5 py-1 rounded-lg bg-slate-800 hover:bg-slate-700 text-xs text-slate-200 border border-slate-700">⚙️ API</button>
+
+      <div class="flex items-center gap-1.5">
+        <span id="syncStatusDot" title="Trạng thái kết nối" class="w-2.5 h-2.5 rounded-full bg-amber-400 inline-block mr-1"></span>
+        <button onclick="togglePanel('tuviBridgePanel')" class="px-2.5 py-1.5 rounded-full bg-indigo-500/15 hover:bg-indigo-500/25 text-xs font-medium text-indigo-300 border border-indigo-500/30 transition">
+          🔮 <span class="hidden sm:inline" id="navTuviText">Tử Vi</span>
+        </button>
+        <button onclick="togglePanel('settingsPanel')" class="px-2.5 py-1.5 rounded-full bg-slate-800/90 hover:bg-slate-700 text-xs text-slate-300 border border-slate-700 transition">
+          ⚙️
+        </button>
       </div>
     </div>
+  </nav>
 
+  <div class="max-w-3xl mx-auto px-4 pt-6">
     <!-- Header -->
-    <header class="mb-6">
-      <div class="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-pink-500/10 border border-pink-500/30 text-pink-300 text-xs font-medium mb-2">
-        <span id="uiBadgeText">✨ v5.5 Global • Nhật Ký Thấu Cảm • Chân Dung Tính Cách • Kết Nối Tử Vi</span>
+    <header class="text-center mb-7">
+      <div class="inline-flex items-center gap-1.5 px-3.5 py-1 rounded-full bg-pink-500/10 border border-pink-500/25 text-pink-300 text-[11px] font-medium tracking-wide mb-3">
+        <span id="uiBadgeText">✨ Trợ Lý Tâm Lý & Nhật Ký Thấu Cảm 24/7</span>
       </div>
-      <h1 id="uiMainTitle" class="text-2xl md:text-3xl font-bold bg-gradient-to-r from-pink-400 via-purple-300 to-indigo-400 bg-clip-text text-transparent">
+      <h1 id="uiMainTitle" class="text-3xl md:text-4xl font-bold tracking-tight bg-gradient-to-r from-rose-300 via-pink-200 to-indigo-300 bg-clip-text text-transparent">
         Giải Mã Phụ Nữ 24/7
       </h1>
-      <p id="uiSubtitle" class="text-slate-400 text-xs mt-1">
-        Hành Trình Học Cách Yêu Thương & Thấu Hiểu Tinh Tế • Tác giả: Sandy Thảo Nguyên
+      <p id="uiSubtitle" class="text-slate-400 text-xs md:text-sm mt-2 max-w-md mx-auto leading-relaxed">
+        Hành trình học cách yêu thương và thấu hiểu tinh tế • Tác giả: Sandy Thảo Nguyên
       </p>
     </header>
 
-    <!-- Ngăn 1: Cài đặt API & GitHub -->
-    <section id="settingsPanel" class="glass rounded-2xl p-5 mb-6">
+    <!-- Ngăn Cài Đặt API & Đồng Bộ Thiết Bị Mới -->
+    <section id="settingsPanel" class="luxury-card rounded-2xl p-5 mb-6 border-amber-500/30">
       <div class="flex items-center justify-between mb-3">
-        <h2 id="uiSettingsTitle" class="text-sm font-semibold text-slate-200">🔑 Kết Nối Động Cơ AI & Kho GitHub Tự Động</h2>
-        <span class="text-xs text-slate-400">Local Browser Storage</span>
+        <h2 class="text-sm font-semibold text-slate-200">🔑 Kết Nối AI & Đồng Bộ Đa Thiết Bị</h2>
+        <button onclick="togglePanel('settingsPanel')" class="text-xs text-slate-400 hover:text-white">✕</button>
       </div>
       <div class="grid grid-cols-1 md:grid-cols-2 gap-3">
         <div>
           <label class="block text-xs text-slate-400 mb-1">1. Google Gemini API Key</label>
-          <input id="geminiKey" type="password" placeholder="AIzaSy..." class="w-full px-3 py-2 rounded-xl bg-slate-900/90 border border-slate-700 text-sm focus:outline-none focus:border-pink-500" />
+          <input id="geminiKey" type="password" placeholder="AIzaSy..." class="w-full px-3.5 py-2.5 rounded-xl bg-slate-950/80 border border-slate-800 text-sm focus:outline-none focus:border-pink-500" />
         </div>
         <div>
-          <label class="block text-xs text-slate-400 mb-1">2. GitHub Token (Contents: Read & Write)</label>
-          <input id="githubToken" type="password" placeholder="github_pat_..." class="w-full px-3 py-2 rounded-xl bg-slate-900/90 border border-slate-700 text-sm focus:outline-none focus:border-purple-500" />
+          <label class="block text-xs text-slate-400 mb-1">2. GitHub Token (Tự động lưu nhật ký)</label>
+          <input id="githubToken" type="password" placeholder="github_pat_..." class="w-full px-3.5 py-2.5 rounded-xl bg-slate-950/80 border border-slate-800 text-sm focus:outline-none focus:border-purple-500" />
         </div>
       </div>
-      <div class="flex flex-wrap items-center justify-between gap-2 mt-3">
+
+      <div class="flex flex-wrap items-center justify-between gap-2 mt-4 pt-3 border-t border-slate-800/80">
         <label class="inline-flex items-center gap-2 text-xs text-slate-300 cursor-pointer">
           <input id="autoPushToggle" type="checkbox" checked class="rounded text-pink-500 focus:ring-0" />
-          <span id="uiAutoPushLabel">Tự động lưu lên GitHub ngay sau khi giải mã thành công</span>
+          <span id="uiAutoPushLabel">Tự động lưu vào Nhật Ký Thấu Cảm</span>
         </label>
-        <button onclick="saveConfig()" id="uiSaveConfigBtn" class="px-4 py-1.5 rounded-xl bg-pink-600 hover:bg-pink-500 text-xs font-semibold text-white transition">
-          💾 Lưu & Thu Gọn
-        </button>
-      </div>
-    </section>
-
-    <!-- Ngăn 2: Cầu Nối Với Dự Án Tử Vi & Hồ Sơ Nền -->
-    <section id="tuviBridgePanel" class="hidden glass rounded-2xl p-5 mb-6 border-indigo-500/30">
-      <div class="flex flex-wrap items-center justify-between gap-2 mb-3">
-        <div>
-          <h2 id="uiTuviTitle" class="text-sm font-semibold text-indigo-300">🔮 Cầu Nối Dữ Liệu Từ Dự Án Tử Vi & Hồ Sơ Nền</h2>
-          <p id="uiTuviDesc" class="text-xs text-slate-400 mt-0.5">Copy đoạn tóm tắt lá số từ cuộc trò chuyện Tử Vi trong Gemini dán vào đây để AI kết hợp luận giải.</p>
-        </div>
-        <button onclick="fetchTuViFromUrl()" class="px-3 py-1.5 rounded-xl bg-indigo-600/30 hover:bg-indigo-600/40 text-xs text-indigo-200 border border-indigo-500/40">
-          🔄 Nạp Link JSON
-        </button>
-      </div>
-      <div class="mb-3">
-        <input id="tuviJsonUrl" type="text" placeholder="URL file JSON từ kho Tử Vi (tùy chọn)..." class="w-full px-3 py-2 rounded-xl bg-slate-900/90 border border-slate-700 text-xs text-slate-200 focus:outline-none focus:border-indigo-500" />
-      </div>
-      <div>
-        <textarea id="baseProfileText" rows="3" placeholder="Dán tóm tắt bản mệnh Tử Vi (cung Mệnh, Phu Thê, vận hạn) hoặc tính cách cốt lõi của cô ấy..." class="w-full p-3 rounded-xl bg-slate-900/90 border border-slate-700 text-xs text-slate-200 focus:outline-none focus:border-indigo-500"></textarea>
-      </div>
-      <div class="flex justify-end gap-2 mt-3">
-        <button onclick="saveProfileBridge()" id="uiSaveProfileBtn" class="px-4 py-1.5 rounded-xl bg-indigo-600 hover:bg-indigo-500 text-xs font-semibold text-white">
-          💾 Lưu Hồ Sơ Nền
-        </button>
-      </div>
-    </section>
-
-    <!-- Ngăn 3: Nhập tình huống -->
-    <section class="glass rounded-2xl p-5 mb-6">
-      <div class="flex flex-wrap items-center justify-between gap-2 mb-3 pb-3 border-b border-slate-800">
-        <span id="uiTargetLabel" class="text-xs font-medium text-slate-400">🎯 Đối tượng giải mã:</span>
-        <div class="flex gap-2">
-          <button id="modeWifeBtn" onclick="setContextMode('wife')" class="px-3 py-1.5 rounded-xl text-xs font-semibold bg-pink-500/20 text-pink-300 border border-pink-500/40">
-            ❤️ Vợ Yêu (Gia đình)
-          </button>
-          <button id="modePartnerBtn" onclick="setContextMode('partner')" class="px-3 py-1.5 rounded-xl text-xs font-medium bg-slate-800 text-slate-400 border border-slate-700">
-            🤝 Đối Tác / Bạn Bè Nữ
-          </button>
-        </div>
-      </div>
-
-      <div class="flex flex-wrap items-center justify-between gap-2 mb-2">
-        <label id="uiInputLabel" class="text-sm font-semibold text-slate-200">
-          💬 Nhập tin nhắn hoặc tải ảnh chụp màn hình:
-        </label>
-        <label class="cursor-pointer inline-flex items-center gap-1.5 px-3 py-1.5 rounded-xl bg-slate-800 hover:bg-slate-700 text-xs text-pink-300 border border-pink-500/30 transition">
-          <span id="uiUploadImgBtn">🖼️ Chọn ảnh chụp màn hình</span>
-          <input id="chatImageInput" type="file" accept="image/*" class="hidden" onchange="handleImageUpload(event)" />
-        </label>
-      </div>
-
-      <div id="imagePreviewBox" class="hidden mb-3 relative inline-block">
-        <img id="imagePreview" class="max-h-48 rounded-xl border border-slate-700" />
-        <button onclick="clearImage()" class="absolute -top-2 -right-2 w-6 h-6 rounded-full bg-rose-600 text-white text-xs font-bold shadow">✕</button>
-      </div>
-
-      <textarea id="userInput" rows="3" placeholder="Nhập thêm bối cảnh hoặc câu nói (có thể để trống nếu đã chọn ảnh chụp màn hình)..." class="w-full p-3.5 rounded-xl bg-slate-900/90 border border-slate-700 text-sm text-slate-100 focus:outline-none focus:border-pink-500"></textarea>
-
-      <div class="flex flex-wrap items-center justify-between gap-3 mt-4">
-        <div class="flex flex-wrap gap-2">
-          <button onclick="setSample(1)" id="uiSample1" class="text-xs px-3 py-1.5 rounded-lg bg-slate-800 hover:bg-slate-700 text-slate-300">
-            Mẫu: "Em không sao đâu"
-          </button>
-          <button onclick="setSample(2)" id="uiSample2" class="text-xs px-3 py-1.5 rounded-lg bg-slate-800 hover:bg-slate-700 text-slate-300">
-            Mẫu: Đề cao Trách Nhiệm
-          </button>
-        </div>
-        <div class="flex flex-wrap gap-2">
-          <button id="sosBtn" onclick="analyzeSituation('sos')" class="sos-btn px-4 py-2.5 rounded-xl font-semibold text-xs text-white shadow-lg shadow-rose-500/20 transition">
-            ⚡ SOS 10 Giây
-          </button>
-          <button id="analyzeBtn" onclick="analyzeSituation('deep')" class="gradient-btn px-5 py-2.5 rounded-xl font-semibold text-xs md:text-sm text-white shadow-lg shadow-pink-500/20 transition">
-            🔍 Giải Mã Sâu & Lưu Kho
-          </button>
-        </div>
-      </div>
-    </section>
-
-    <!-- Ngăn 4: Kết quả giải mã -->
-    <section id="resultBox" class="hidden glass rounded-2xl p-6 mb-6 border-pink-500/30">
-      <div class="flex flex-wrap items-center justify-between gap-2 mb-4 pb-3 border-b border-slate-700/70">
-        <h3 id="resultTitle" class="font-bold text-pink-300 text-base">💡 Kết Quả Thấu Cảm & Gợi Ý Ứng Xử</h3>
-        <div class="flex items-center gap-2">
-          <span id="pushResultMsg" class="text-xs text-emerald-400 font-medium"></span>
-          <button onclick="copyResultText()" id="uiCopyBtn" class="px-3 py-1 rounded-lg bg-slate-800 hover:bg-slate-700 text-xs text-slate-200 border border-slate-700">
-            📋 Copy toàn bộ
-          </button>
-        </div>
-      </div>
-      <div id="aiOutput" class="space-y-4 text-sm leading-relaxed text-slate-200 whitespace-pre-line"></div>
-    </section>
-
-    <!-- Ngăn 5: Nhật ký & Tổng kết chân dung -->
-    <section class="glass rounded-2xl p-5">
-      <div class="flex flex-wrap items-center justify-between gap-3 mb-4 pb-3 border-b border-slate-800">
-        <div>
-          <h3 id="uiJournalTitle" class="text-sm font-bold text-slate-200">📚 Nhật Ký Thấu Cảm & Kho Tri Thức (GitHub Cloud)</h3>
-          <p id="uiJournalDesc" class="text-xs text-slate-400 mt-0.5">Lưu trữ dài hạn • Tổng hợp chân dung tính cách từ lịch sử thực tế</p>
-        </div>
         <div class="flex flex-wrap items-center gap-2">
-          <button id="synthesizeBtn" onclick="synthesizePersonality()" class="px-3.5 py-1.5 rounded-xl bg-gradient-to-r from-amber-500/20 to-pink-500/20 hover:from-amber-500/30 hover:to-pink-500/30 text-xs font-semibold text-amber-300 border border-amber-500/40 transition">
-            🧬 Tổng Kết Chân Dung Tính Cách
+          <button onclick="copyMagicSyncLink()" id="magicLinkBtn" class="px-3.5 py-2 rounded-xl bg-indigo-500/20 hover:bg-indigo-500/30 text-xs font-medium text-indigo-200 border border-indigo-500/30 transition">
+            🔗 Copy Link Đồng Bộ Máy Khác
           </button>
-          <button onclick="loadKnowledgeFromGitHub()" id="uiRefreshBtn" class="px-3 py-1.5 rounded-xl bg-slate-800 hover:bg-slate-700 text-xs text-slate-300">
-            🔄 Làm mới
+          <button onclick="saveConfig()" class="px-5 py-2 rounded-xl rose-gold-btn text-xs font-semibold text-white">
+            💾 Lưu & Bắt Đầu
+          </button>
+        </div>
+      </div>
+      <p class="text-[11px] text-slate-500 mt-2">
+        💡 Mẹo chuyển máy: Bấm <strong>Copy Link Đồng Bộ Máy Khác</strong>, gửi qua Zalo cho chính mình rồi mở trên iPad/MacBook là tự động nạp sẵn 2 mã khóa.
+      </p>
+    </section>
+
+    <!-- Ngăn Cầu Nối Dự Án Tử Vi & Hồ Sơ Nền -->
+    <section id="tuviBridgePanel" class="hidden luxury-card rounded-2xl p-5 mb-6 border-indigo-500/30">
+      <div class="flex items-center justify-between mb-2">
+        <h2 id="uiTuviTitle" class="text-sm font-semibold text-indigo-300">🔮 Hồ Sơ Bản Mệnh Tử Vi & Tính Cách Nền</h2>
+        <button onclick="togglePanel('tuviBridgePanel')" class="text-xs text-slate-400 hover:text-white">✕</button>
+      </div>
+      <p id="uiTuviDesc" class="text-xs text-slate-400 mb-3 leading-relaxed">
+        Dán đoạn tóm tắt lá số Tử Vi (cung Mệnh, Phu Thê, vận hạn) từ cuộc trò chuyện Tử Vi trong Gemini hoặc đặc điểm riêng của cô ấy vào đây để AI thấu hiểu sâu hơn:
+      </p>
+      <textarea id="baseProfileText" rows="3" placeholder="Ví dụ: Mệnh cương trực, trọng chữ Trách Nhiệm, thích hành động thực tế hơn lời hoa mỹ..." class="w-full p-3 rounded-xl bg-slate-950/80 border border-slate-800 text-xs text-slate-200 focus:outline-none focus:border-indigo-500"></textarea>
+      <div class="flex flex-wrap items-center justify-between gap-2 mt-3">
+        <input id="tuviJsonUrl" type="text" placeholder="Hoặc dán Link JSON Tử Vi (tùy chọn)..." class="flex-1 min-w-[200px] px-3 py-1.5 rounded-xl bg-slate-950/80 border border-slate-800 text-xs text-slate-300" />
+        <div class="flex gap-2">
+          <button onclick="fetchTuViFromUrl()" class="px-3 py-1.5 rounded-xl bg-slate-800 hover:bg-slate-700 text-xs text-indigo-300">🔄 Nạp Link</button>
+          <button onclick="saveProfileBridge()" class="px-4 py-1.5 rounded-xl bg-indigo-600 hover:bg-indigo-500 text-xs font-semibold text-white">💾 Lưu Hồ Sơ</button>
+        </div>
+      </div>
+    </section>
+
+    <!-- Khu Vực Nhập Liệu -->
+    <section class="luxury-card rounded-3xl p-5 mb-6">
+      <div class="grid grid-cols-2 gap-1.5 p-1 rounded-2xl bg-slate-950/80 border border-slate-800/80 mb-4">
+        <button id="modeWifeBtn" onclick="setContextMode('wife')" class="py-2 px-3 rounded-xl text-xs font-semibold bg-gradient-to-r from-rose-500/25 to-pink-500/25 text-pink-200 border border-pink-500/30 transition">
+          ❤️ Vợ Yêu (Gia đình)
+        </button>
+        <button id="modePartnerBtn" onclick="setContextMode('partner')" class="py-2 px-3 rounded-xl text-xs font-medium text-slate-400 hover:text-slate-200 transition">
+          🤝 Đối Tác / Bạn Bè Nữ
+        </button>
+      </div>
+
+      <!-- Khung Tải Ảnh Một Chạm + Hỗ trợ Ctrl+V / Cmd+V -->
+      <label for="chatImageInput" id="uploadDropzone" class="block cursor-pointer rounded-2xl border border-dashed border-pink-500/35 bg-slate-950/50 hover:bg-pink-500/5 p-3.5 text-center transition mb-3">
+        <div class="flex flex-col sm:flex-row items-center justify-center gap-1.5 text-xs text-pink-300 font-medium">
+          <span class="text-base">🖼️</span>
+          <span id="uiUploadImgBtn">Chạm chọn ảnh hoặc nhấn Ctrl+V / Cmd+V để dán ảnh</span>
+        </div>
+        <input id="chatImageInput" type="file" accept="image/*" class="hidden" onchange="handleImageUpload(event)" />
+      </label>
+
+      <!-- Xem trước ảnh -->
+      <div id="imagePreviewBox" class="hidden mb-3 relative flex justify-center bg-slate-950/60 p-2 rounded-2xl border border-slate-800">
+        <img id="imagePreview" class="max-h-52 rounded-xl object-contain" />
+        <button onclick="clearImage()" class="absolute top-3 right-3 w-7 h-7 rounded-full bg-rose-600/90 text-white text-xs font-bold shadow-lg">✕</button>
+      </div>
+
+      <!-- Ô nhập văn bản -->
+      <textarea id="userInput" rows="3" placeholder="Nhập câu nói của cô ấy hoặc bối cảnh cuộc trò chuyện (có thể để trống nếu đã chọn/dán ảnh)..." class="w-full p-3.5 rounded-2xl bg-slate-950/75 border border-slate-800 text-sm text-slate-100 placeholder-slate-500 focus:outline-none focus:border-pink-500/60 transition"></textarea>
+
+      <!-- Dòng gợi ý mẫu -->
+      <div class="flex items-center gap-2 mt-2.5 overflow-x-auto pb-1 text-[11px] text-slate-400">
+        <span class="shrink-0">Thử nhanh:</span>
+        <button onclick="setSample(1)" id="uiSample1" class="shrink-0 px-2.5 py-1 rounded-full bg-slate-900/90 hover:bg-slate-800 border border-slate-800 text-slate-300 transition">
+          "Em không sao đâu..."
+        </button>
+        <button onclick="setSample(2)" id="uiSample2" class="shrink-0 px-2.5 py-1 rounded-full bg-slate-900/90 hover:bg-slate-800 border border-slate-800 text-slate-300 transition">
+          Đề cao chữ Trách Nhiệm
+        </button>
+      </div>
+
+      <!-- Hai nút hành động chính -->
+      <div class="grid grid-cols-5 gap-2.5 mt-4">
+        <button id="sosBtn" onclick="analyzeSituation('sos')" class="col-span-2 coral-sos-btn py-3 px-3 rounded-2xl font-semibold text-xs text-white transition flex items-center justify-center gap-1.5">
+          <span>⚡</span><span id="uiSosLabel">SOS 10 Giây</span>
+        </button>
+        <button id="analyzeBtn" onclick="analyzeSituation('deep')" class="col-span-3 rose-gold-btn py-3 px-4 rounded-2xl font-semibold text-xs md:text-sm text-white transition flex items-center justify-center gap-1.5">
+          <span>✨</span><span id="uiDeepLabel">Thấu Cảm Sâu</span>
+        </button>
+      </div>
+    </section>
+
+    <!-- Kết Quả Giải Mã + Thẻ Copy 1 Chạm -->
+    <section id="resultBox" class="hidden luxury-card rounded-3xl p-5 md:p-6 mb-6 border-pink-500/30">
+      <div class="flex items-center justify-between gap-2 mb-4 pb-3 border-b border-slate-800">
+        <div>
+          <h3 id="resultTitle" class="font-bold text-pink-300 text-base">💡 Góc Nhìn Thấu Cảm</h3>
+          <span id="pushResultMsg" class="text-[11px] text-emerald-400 font-medium block mt-0.5"></span>
+        </div>
+        <button onclick="copyResultText()" id="uiCopyBtn" class="px-3 py-1.5 rounded-xl bg-slate-900 hover:bg-slate-800 text-xs text-slate-300 border border-slate-800">
+          📋 Copy hết
+        </button>
+      </div>
+
+      <div id="aiOutput" class="space-y-3 text-sm leading-relaxed text-slate-200 whitespace-pre-line"></div>
+
+      <div id="quickReplyCards" class="hidden mt-5 pt-4 border-t border-slate-800/80 space-y-2.5">
+        <p class="text-xs font-semibold text-pink-300 mb-2">💬 Chạm để sao chép nhanh câu nhắn gửi cô ấy:</p>
+        <div id="replyCardsContainer" class="space-y-2"></div>
+      </div>
+    </section>
+
+    <!-- Nhật Ký Thấu Cảm & Chân Dung Tổng Hợp -->
+    <section class="luxury-card rounded-3xl p-5">
+      <div class="flex flex-wrap items-center justify-between gap-3 mb-4 pb-3 border-b border-slate-800/80">
+        <div>
+          <h3 id="uiJournalTitle" class="text-sm font-bold text-slate-100">📖 Nhật Ký Thấu Cảm & Chân Dung</h3>
+          <p id="uiJournalDesc" class="text-xs text-slate-400 mt-0.5">Hành trình lưu giữ những bài học yêu thương mỗi ngày</p>
+        </div>
+        <div class="flex items-center gap-2">
+          <button id="synthesizeBtn" onclick="synthesizePersonality()" class="px-3.5 py-2 rounded-xl bg-indigo-500/15 hover:bg-indigo-500/25 text-xs font-semibold text-indigo-300 border border-indigo-500/30 transition">
+            🧬 Tổng Kết Chân Dung
+          </button>
+          <button onclick="loadKnowledgeFromGitHub()" class="p-2 rounded-xl bg-slate-900 hover:bg-slate-800 text-xs text-slate-300 border border-slate-800" title="Làm mới">
+            🔄
           </button>
         </div>
       </div>
 
-      <div id="personaSummaryCard" class="hidden mb-4 p-4 rounded-xl bg-gradient-to-br from-indigo-950/60 to-pink-950/40 border border-pink-500/30">
+      <div id="personaSummaryCard" class="hidden mb-4 p-4 rounded-2xl bg-gradient-to-br from-indigo-950/70 to-rose-950/40 border border-pink-500/30">
         <div class="flex items-center justify-between mb-2">
-          <span class="text-xs font-bold text-amber-300">🧬 BẢN ĐỒ CHÂN DUNG TÍNH CÁCH TỔNG HỢP</span>
-          <button onclick="pinSummaryToProfile()" class="text-xs px-2.5 py-1 rounded-lg bg-pink-600/40 hover:bg-pink-600/60 text-pink-200">
-            📌 Ghim vào Hồ sơ nền
+          <span class="text-xs font-bold text-amber-300">🧬 BẢN ĐỒ CHÂN DUNG TÍNH CÁCH</span>
+          <button onclick="pinSummaryToProfile()" class="text-[11px] px-2.5 py-1 rounded-lg bg-pink-600/30 hover:bg-pink-600/50 text-pink-200 border border-pink-500/30">
+            📌 Ghim làm nền
           </button>
         </div>
         <div id="personaSummaryContent" class="text-xs text-slate-200 whitespace-pre-line leading-relaxed"></div>
       </div>
 
-      <div class="mb-3">
-        <input id="searchInput" oninput="renderKnowledgeList()" type="text" placeholder="🔎 Tìm nhanh theo từ khóa..." class="w-full px-3 py-2 rounded-xl bg-slate-900 border border-slate-700 text-xs text-slate-200 focus:outline-none focus:border-pink-500" />
+      <div class="mb-3.5">
+        <input id="searchInput" oninput="renderKnowledgeList()" type="text" placeholder="🔎 Tìm nhanh kỷ niệm hoặc tình huống..." class="w-full px-3.5 py-2.5 rounded-xl bg-slate-950/80 border border-slate-800 text-xs text-slate-200 placeholder-slate-500 focus:outline-none focus:border-pink-500/50" />
       </div>
 
-      <div id="knowledgeList" class="space-y-3 max-h-[32rem] overflow-y-auto pr-1">
-        <p class="text-xs text-slate-400 italic">Loading...</p>
+      <div id="knowledgeList" class="space-y-3 max-h-[30rem] overflow-y-auto pr-1">
+        <p class="text-xs text-slate-500 italic text-center py-4">Đang đồng bộ nhật ký...</p>
       </div>
     </section>
   </div>
@@ -210,189 +252,115 @@
 
     const I18N = {
       vi: {
+        badge: '✨ Trợ Lý Tâm Lý & Nhật Ký Thấu Cảm 24/7',
         title: 'Giải Mã Phụ Nữ 24/7',
-        subtitle: 'Hành Trình Học Cách Yêu Thương & Thấu Hiểu Tinh Tế • Tác giả: Sandy Thảo Nguyên',
-        badge: '✨ v5.5 Global • Nhật Ký Thấu Cảm • Chân Dung Tính Cách • Kết Nối Tử Vi',
-        target: '🎯 Đối tượng giải mã:',
+        subtitle: 'Hành trình học cách yêu thương và thấu hiểu tinh tế • Tác giả: Sandy Thảo Nguyên',
+        navTuvi: 'Tử Vi',
         wifeBtn: '❤️ Vợ Yêu (Gia đình)',
         partnerBtn: '🤝 Đối Tác / Bạn Bè Nữ',
-        inputLabel: '💬 Nhập tin nhắn hoặc tải ảnh chụp màn hình:',
-        uploadBtn: '🖼️ Chọn ảnh chụp màn hình',
-        placeholder: 'Nhập thêm bối cảnh hoặc câu nói (có thể để trống nếu đã chọn ảnh chụp màn hình)...',
-        sample1Btn: 'Mẫu: "Em không sao đâu"',
+        uploadBtn: 'Chạm chọn ảnh hoặc nhấn Ctrl+V / Cmd+V để dán ảnh',
+        placeholder: 'Nhập câu nói của cô ấy hoặc bối cảnh cuộc trò chuyện (có thể để trống nếu đã chọn/dán ảnh)...',
+        sample1Btn: '"Em không sao đâu..."',
         sample1Text: 'Em không sao đâu, hơi mệt chút thôi. Anh cứ làm việc tiếp đi.',
-        sample2Btn: 'Mẫu: Đề cao Trách Nhiệm',
+        sample2Btn: 'Đề cao chữ Trách Nhiệm',
         sample2Text: 'Nghĩa vợ chồng quan trọng nhất là hai chữ TRÁCH NHIỆM, không phải lời nói chót lưỡi đầu môi.',
-        sosBtn: '⚡ SOS 10 Giây',
-        deepBtn: '🔍 Giải Mã Sâu & Lưu Kho',
-        synthBtn: '🧬 Tổng Kết Chân Dung Tính Cách',
-        journalTitle: '📚 Nhật Ký Thấu Cảm & Kho Tri Thức (GitHub Cloud)',
-        searchPlaceholder: '🔎 Tìm nhanh theo từ khóa...',
-        aiLangInstruction: 'BẮT BUỘC CHỈ TRẢ LỜI HOÀN TOÀN BẰNG TIẾNG VIỆT ẤM ÁP, TINH TẾ, THẤU CẢM. TUYỆT ĐỐI KHÔNG DÙNG NGÔN NGỮ KHÁC.'
+        sosLabel: 'SOS 10 Giây',
+        deepLabel: 'Thấu Cảm Sâu',
+        journalTitle: '📖 Nhật Ký Thấu Cảm & Chân Dung',
+        journalDesc: 'Hành trình lưu giữ những bài học yêu thương mỗi ngày',
+        synthBtn: '🧬 Tổng Kết Chân Dung',
+        searchPlaceholder: '🔎 Tìm nhanh kỷ niệm hoặc tình huống...',
+        aiLangInstruction: 'BẮT BUỘC CHỈ TRẢ LỜI HOÀN TOÀN BẰNG TIẾNG VIỆT ẤM ÁP, TINH TẾ, THẤU CẢM. TUYỆT ĐỐI KHÔNG DÙNG TIẾNG ANH.'
       },
       tw: {
-        title: '讀懂女人 24/7 — 情感洞察助手',
-        subtitle: '學會溫柔理解與真誠溝通的幸福日記 • 創辦人：Sandy Thảo Nguyên',
-        badge: '✨ v5.5 台灣繁體版 • 情感翻譯 • 性格畫像 • 紫微命理橋接',
-        target: '🎯 溝通對象：',
-        wifeBtn: '❤️ 親愛的老婆（家庭關係）',
+        badge: '✨ 24/7 女性心理與情感共鳴日記',
+        title: '讀懂女人 24/7',
+        subtitle: '學會溫柔理解與真誠溝通的幸福旅程 • 創辦人：Sandy Thảo Nguyên',
+        navTuvi: '紫微',
+        wifeBtn: '❤️ 親愛的老婆（家庭）',
         partnerBtn: '🤝 女性合作夥伴 / 朋友',
-        inputLabel: '💬 輸入她的訊息，或上傳聊天截圖：',
-        uploadBtn: '🖼️ 上傳聊天截圖',
-        placeholder: '輸入對話內容或情境背景（若已上傳截圖可留空）...',
-        sample1Btn: '範例：「我沒事，只是有點累」',
+        uploadBtn: '點擊選擇截圖，或按 Ctrl+V / Cmd+V 直接貼上圖片',
+        placeholder: '輸入她的訊息或對話背景（若已上傳/貼上截圖可留空）...',
+        sample1Btn: '「我沒事，只是有點累」',
         sample1Text: '我沒事啦，只是有點累而已，你先忙你的工作吧。',
-        sample2Btn: '範例：重視責任感',
+        sample2Btn: '重視責任感',
         sample2Text: '夫妻之間最重要的是「責任」兩個字，而不是嘴上說得好聽。',
-        sosBtn: '⚡ 10秒緊急救援',
-        deepBtn: '🔍 深度解析並儲存',
-        synthBtn: '🧬 總結她的性格畫像',
-        journalTitle: '📚 情感洞察日記與雲端知識庫 (GitHub)',
-        searchPlaceholder: '🔎 搜尋關鍵字...',
+        sosLabel: '10秒救援',
+        deepLabel: '深度共情解析',
+        journalTitle: '📖 情感共鳴日記與性格畫像',
+        journalDesc: '記錄每一份用心理解與珍惜的日常',
+        synthBtn: '🧬 總結性格畫像',
+        searchPlaceholder: '🔎 搜尋日記關鍵字...',
         aiLangInstruction: '請務必全程使用道地、溫暖、體貼的「台灣繁體中文」回答，絕對不要夾雜英文或簡體字。'
       },
       en: {
-        title: 'Decode Women 24/7 — Empathy Assistant',
-        subtitle: 'A Mindful Journey to Understanding & Loving Better • By Sandy Thảo Nguyên',
-        badge: '✨ v5.5 Global • Empathy Journal • Personality Map • Destiny Bridge',
-        target: '🎯 Context:',
+        badge: '✨ 24/7 Empathy Assistant & Love Journal',
+        title: 'Decode Women 24/7',
+        subtitle: 'A mindful journey to understanding and loving better • By Sandy Thảo Nguyên',
+        navTuvi: 'Destiny',
         wifeBtn: '❤️ My Wife (Marriage)',
         partnerBtn: '🤝 Female Partner / Colleague',
-        inputLabel: '💬 Enter her message or upload a chat screenshot:',
-        uploadBtn: '🖼️ Upload Screenshot',
-        placeholder: 'Add context or paste her message here (optional if screenshot uploaded)...',
-        sample1Btn: 'Sample: "I\'m fine, go work"',
+        uploadBtn: 'Tap to upload or press Ctrl+V / Cmd+V to paste screenshot',
+        placeholder: 'Enter her message or context here (optional if screenshot uploaded/pasted)...',
+        sample1Btn: '"I\'m fine, go work"',
         sample1Text: "I'm fine, just a little tired. You go ahead and keep working.",
-        sample2Btn: 'Sample: Responsibility matters',
+        sample2Btn: 'Actions over words',
         sample2Text: 'In marriage, true responsibility through actions matters far more than sweet words.',
-        sosBtn: '⚡ 10s SOS Rescue',
-        deepBtn: '🔍 Deep Decode & Save',
-        synthBtn: '🧬 Synthesize Personality Profile',
-        journalTitle: '📚 Empathy Journal & Knowledge Cloud (GitHub)',
-        searchPlaceholder: '🔎 Search journal keywords...',
+        sosLabel: '10s SOS',
+        deepLabel: 'Deep Empathy',
+        journalTitle: '📖 Empathy Journal & Persona',
+        journalDesc: 'Cherishing every insight into her heart',
+        synthBtn: '🧬 Personality Map',
+        searchPlaceholder: '🔎 Search journal...',
         aiLangInstruction: 'MUST RESPOND ENTIRELY IN NATURAL, WARM, EMPATHETIC ENGLISH. DO NOT INCLUDE INTERNAL THOUGHTS.'
       },
       ja: {
-        title: '女性心理デコード 24/7 — 共感アシスタント',
+        badge: '✨ 24時間 女性心理・共感ジャーナル',
+        title: '女性心理デコード 24/7',
         subtitle: '大切な人を深く理解し、愛を育むコミュニケーション日記 • Sandy Thảo Nguyên',
-        badge: '✨ v5.5 日本語版 • 本音と建前の翻訳 • 性格プロファイル',
-        target: '🎯 相手の関係性：',
+        navTuvi: '命理',
         wifeBtn: '❤️ 妻・パートナー（家庭）',
-        partnerBtn: '🤝 女性ビジネスパートナー・知人',
-        inputLabel: '💬 メッセージを入力、またはLINE等のスクショを選択：',
-        uploadBtn: '🖼️ スクリーンショットを選択',
-        placeholder: '状況や彼女の言葉を入力してください（画像がある場合は空欄でも可）...',
-        sample1Btn: '例文：「大丈夫、仕事続けて」',
+        partnerBtn: '🤝 女性ビジネスパートナー',
+        uploadBtn: 'タップして選択、または Ctrl+V / Cmd+V でスクショを貼付',
+        placeholder: '彼女の言葉や状況を入力してください（画像がある場合は空欄でも可）...',
+        sample1Btn: '「大丈夫、仕事続けて」',
         sample1Text: '大丈夫だよ、ちょっと疲れただけ。仕事続けていいよ。',
-        sample2Btn: '例文：言葉より行動と責任',
+        sample2Btn: '言葉より行動と責任',
         sample2Text: '夫婦にとって一番大切なのは甘い言葉ではなく、行動で示す責任感だよ。',
-        sosBtn: '⚡ 10秒緊急レスキュー',
-        deepBtn: '🔍 深層心理を解析＆保存',
-        synthBtn: '🧬 性格プロファイルを総括',
-        journalTitle: '📚 共感ジャーナル＆ナレッジクラウド (GitHub)',
+        sosLabel: '10秒レスキュー',
+        deepLabel: '深層心理を解析',
+        journalTitle: '📖 共感ジャーナル＆性格プロファイル',
+        journalDesc: '日々の思いやりと気づきの記録',
+        synthBtn: '🧬 性格プロファイル',
         searchPlaceholder: '🔎 キーワード検索...',
         aiLangInstruction: '必ず自然で温かく丁寧な「日本語」のみで回答してください。女性の「本音と建前」を優しく紐解いてください。'
       },
       ko: {
-        title: '여자 마음 디코드 24/7 — 공감 어시스턴트',
-        subtitle: '사랑하는 사람을 깊이 이해하고 배려하는 소통 다이어리 • Sandy Thảo Nguyên',
-        badge: '✨ v5.5 한국어판 • 속마음 통역 • 성격 프로필 분석',
-        target: '🎯 대화 상대:',
+        badge: '✨ 24/7 여성 심리 & 공감 다이어리',
+        title: '여자 마음 디코드 24/7',
+        subtitle: '사랑하는 사람을 깊이 이해하고 배려하는 소통 여정 • Sandy Thảo Nguyên',
+        navTuvi: '사주/명리',
         wifeBtn: '❤️ 사랑하는 아내 (가정)',
-        partnerBtn: '🤝 여성 비즈니스 파트너 / 지인',
-        inputLabel: '💬 메시지 입력 또는 카톡 캡처 이미지 업로드:',
-        uploadBtn: '🖼️ 캡처 이미지 선택',
-        placeholder: '상황이나 그녀의 말을 입력하세요 (이미지를 선택한 경우 비워두어도 됩니다)...',
-        sample1Btn: '예시: "괜찮아, 일 계속해"',
+        partnerBtn: '🤝 여성 파트너 / 지인',
+        uploadBtn: '이미지 선택 또는 Ctrl+V / Cmd+V 로 캡처 붙여넣기',
+        placeholder: '그녀의 말이나 상황을 입력하세요 (이미지가 있는 경우 비워두어도 됩니다)...',
+        sample1Btn: '"괜찮아, 일 계속해"',
         sample1Text: '나 괜찮아, 그냥 좀 피곤해서 그래. 당신 일 계속해.',
-        sample2Btn: '예시: 말보다 책임감',
+        sample2Btn: '말보다 책임감',
         sample2Text: '부부 사이에 가장 중요한 건 달콤한 말이 아니라 행동으로 보여주는 책임감이야.',
-        sosBtn: '⚡ 10초 긴급 구조',
-        deepBtn: '🔍 심층 분석 및 저장',
-        synthBtn: '🧬 성격 프로필 종합 분석',
-        journalTitle: '📚 공감 다이어리 & 지식 클라우드 (GitHub)',
+        sosLabel: '10초 구조',
+        deepLabel: '심층 공감 분석',
+        journalTitle: '📖 공감 다이어리 & 성격 프로필',
+        journalDesc: '매일의 따뜻한 이해와 배려의 기록',
+        synthBtn: '🧬 성격 프로필 요약',
         searchPlaceholder: '🔎 키워드 검색...',
         aiLangInstruction: '반드시 자연스럽고 따뜻하며 공감 어린 "한국어"로만 답변해 주세요.'
       }
     };
 
-    window.addEventListener('DOMContentLoaded', () => {
-      const savedGemini = localStorage.getItem('GMPN_GEMINI_KEY') || '';
-      const savedGithub = localStorage.getItem('GMPN_GITHUB_TOKEN') || '';
-      const savedTuViUrl = localStorage.getItem('GMPN_TUVI_URL') || '';
-      const savedBaseProfile = localStorage.getItem('GMPN_BASE_PROFILE') || '';
-      const savedLang = localStorage.getItem('GMPN_LANG') || 'vi';
-
-      document.getElementById('geminiKey').value = savedGemini;
-      document.getElementById('githubToken').value = savedGithub;
-      document.getElementById('tuviJsonUrl').value = savedTuViUrl;
-      document.getElementById('baseProfileText').value = savedBaseProfile;
-
-      setLanguage(savedLang);
-      updateBadge(savedGemini, savedGithub);
-      if (savedGemini && savedGithub) {
-        document.getElementById('settingsPanel').classList.add('hidden');
-      }
-      loadKnowledgeFromGitHub();
-    });
-
-    function setLanguage(lang) {
-      currentLang = lang;
-      localStorage.setItem('GMPN_LANG', lang);
-      const t = I18N[lang] || I18N.vi;
-
-      ['vi', 'tw', 'en', 'ja', 'ko'].forEach(code => {
-        const btn = document.getElementById(`lang-${code}`);
-        if (code === lang) {
-          btn.className = 'px-2.5 py-1 rounded-lg text-xs font-semibold bg-pink-500/25 text-pink-200 border border-pink-500/40';
-        } else {
-          btn.className = 'px-2.5 py-1 rounded-lg text-xs font-medium bg-slate-800/90 text-slate-300 border border-slate-700 hover:border-pink-500/40';
-        }
-      });
-
-      document.getElementById('uiMainTitle').textContent = t.title;
-      document.getElementById('uiSubtitle').textContent = t.subtitle;
-      document.getElementById('uiBadgeText').textContent = t.badge;
-      document.getElementById('uiTargetLabel').textContent = t.target;
-      document.getElementById('modeWifeBtn').textContent = t.wifeBtn;
-      document.getElementById('modePartnerBtn').textContent = t.partnerBtn;
-      document.getElementById('uiInputLabel').textContent = t.inputLabel;
-      document.getElementById('uiUploadImgBtn').textContent = t.uploadBtn;
-      document.getElementById('userInput').placeholder = t.placeholder;
-      document.getElementById('uiSample1').textContent = t.sample1Btn;
-      document.getElementById('uiSample2').textContent = t.sample2Btn;
-      document.getElementById('sosBtn').textContent = t.sosBtn;
-      document.getElementById('analyzeBtn').textContent = t.deepBtn;
-      document.getElementById('synthesizeBtn').textContent = t.synthBtn;
-      document.getElementById('uiJournalTitle').textContent = t.journalTitle;
-      document.getElementById('searchInput').placeholder = t.searchPlaceholder;
-    }
-
-    function setSample(num) {
-      const t = I18N[currentLang] || I18N.vi;
-      document.getElementById('userInput').value = num === 1 ? t.sample1Text : t.sample2Text;
-    }
-
-    function togglePanel(panelId) {
-      document.getElementById(panelId).classList.toggle('hidden');
-    }
-
-    function setContextMode(mode) {
-      contextMode = mode;
-      const wifeBtn = document.getElementById('modeWifeBtn');
-      const partnerBtn = document.getElementById('modePartnerBtn');
-      if (mode === 'wife') {
-        wifeBtn.className = 'px-3 py-1.5 rounded-xl text-xs font-semibold bg-pink-500/20 text-pink-300 border border-pink-500/40';
-        partnerBtn.className = 'px-3 py-1.5 rounded-xl text-xs font-medium bg-slate-800 text-slate-400 border border-slate-700';
-      } else {
-        partnerBtn.className = 'px-3 py-1.5 rounded-xl text-xs font-semibold bg-purple-500/20 text-purple-300 border border-purple-500/40';
-        wifeBtn.className = 'px-3 py-1.5 rounded-xl text-xs font-medium bg-slate-800 text-slate-400 border border-slate-700';
-      }
-    }
-
-    function handleImageUpload(event) {
-      const file = event.target.files[0];
-      if (!file) return;
+    // Nén ảnh chung cho cả Chọn file và Dán Ctrl+V / Cmd+V
+    function processImageFile(file) {
+      if (!file || !file.type.startsWith('image/')) return;
       const reader = new FileReader();
       reader.onload = (e) => {
         const img = new Image();
@@ -414,26 +382,165 @@
           uploadedImageBase64 = compressedDataUrl.split(',')[1];
           document.getElementById('imagePreview').src = compressedDataUrl;
           document.getElementById('imagePreviewBox').classList.remove('hidden');
+          document.getElementById('uploadDropzone').classList.add('hidden');
         };
         img.src = e.target.result;
       };
       reader.readAsDataURL(file);
     }
 
+    // Lắng nghe sự kiện Ctrl+V / Cmd+V trên toàn trang
+    window.addEventListener('paste', (event) => {
+      const items = (event.clipboardData || event.originalEvent?.clipboardData)?.items;
+      if (!items) return;
+      for (const item of items) {
+        if (item.type.indexOf('image') !== -1) {
+          const file = item.getAsFile();
+          if (file) {
+            processImageFile(file);
+            event.preventDefault();
+            break;
+          }
+        }
+      }
+    });
+
+    // Nhận cấu hình đồng bộ nhanh từ Magic Link (#sync=...) và xóa ngay hash trên URL
+    function checkMagicSyncHash() {
+      try {
+        const hash = window.location.hash || '';
+        if (hash.startsWith('#sync=')) {
+          const encoded = hash.slice(6);
+          const decoded = JSON.parse(decodeURIComponent(escape(atob(encoded))));
+          if (decoded.g) localStorage.setItem('GMPN_GEMINI_KEY', decoded.g);
+          if (decoded.t) localStorage.setItem('GMPN_GITHUB_TOKEN', decoded.t);
+          if (decoded.p) localStorage.setItem('GMPN_BASE_PROFILE', decoded.p);
+          if (decoded.u) localStorage.setItem('GMPN_TUVI_URL', decoded.u);
+          history.replaceState(null, '', window.location.pathname + window.location.search);
+          alert('✅ Đã tự động đồng bộ mã khóa & hồ sơ sang thiết bị này thành công!');
+        }
+      } catch (e) {
+        console.warn('Magic sync parse skipped:', e);
+      }
+    }
+
+    function copyMagicSyncLink() {
+      const gKey = document.getElementById('geminiKey').value.trim();
+      const ghToken = document.getElementById('githubToken').value.trim();
+      const profile = document.getElementById('baseProfileText').value.trim();
+      const tuviUrl = document.getElementById('tuviJsonUrl').value.trim();
+
+      if (!gKey || !ghToken) {
+        alert('Vui lòng nhập đủ 2 mã khóa trước khi tạo link đồng bộ!');
+        return;
+      }
+
+      const payload = { g: gKey, t: ghToken };
+      if (profile) payload.p = profile;
+      if (tuviUrl) payload.u = tuviUrl;
+
+      const encoded = btoa(unescape(encodeURIComponent(JSON.stringify(payload))));
+      const baseUrl = window.location.origin + window.location.pathname;
+      const syncLink = `${baseUrl}#sync=${encoded}`;
+
+      copyTextDirect(syncLink, document.getElementById('magicLinkBtn'));
+      alert('Đã copy Link Đồng Bộ! Hãy dán link này gửi vào Zalo/Tin nhắn của chính bạn để mở trên iPad, Android hoặc MacBook.');
+    }
+
+    window.addEventListener('DOMContentLoaded', () => {
+      checkMagicSyncHash();
+
+      const savedGemini = localStorage.getItem('GMPN_GEMINI_KEY') || '';
+      const savedGithub = localStorage.getItem('GMPN_GITHUB_TOKEN') || '';
+      const savedTuViUrl = localStorage.getItem('GMPN_TUVI_URL') || '';
+      const savedBaseProfile = localStorage.getItem('GMPN_BASE_PROFILE') || '';
+      const savedLang = localStorage.getItem('GMPN_LANG') || 'vi';
+
+      document.getElementById('geminiKey').value = savedGemini;
+      document.getElementById('githubToken').value = savedGithub;
+      document.getElementById('tuviJsonUrl').value = savedTuViUrl;
+      document.getElementById('baseProfileText').value = savedBaseProfile;
+
+      setLanguage(savedLang);
+      updateStatusDot(savedGemini, savedGithub);
+      if (savedGemini && savedGithub) {
+        document.getElementById('settingsPanel').classList.add('hidden');
+      }
+      loadKnowledgeFromGitHub();
+    });
+
+    function setLanguage(lang) {
+      currentLang = lang;
+      localStorage.setItem('GMPN_LANG', lang);
+      const t = I18N[lang] || I18N.vi;
+
+      ['vi', 'tw', 'en', 'ja', 'ko'].forEach(code => {
+        const btn = document.getElementById(`lang-${code}`);
+        if (code === lang) {
+          btn.className = 'px-2.5 py-1 rounded-full text-xs font-semibold bg-pink-500/25 text-pink-200 border border-pink-500/40 transition';
+        } else {
+          btn.className = 'px-2.5 py-1 rounded-full text-xs font-medium text-slate-400 hover:text-white transition';
+        }
+      });
+
+      document.getElementById('uiBadgeText').textContent = t.badge;
+      document.getElementById('uiMainTitle').textContent = t.title;
+      document.getElementById('uiSubtitle').textContent = t.subtitle;
+      document.getElementById('navTuviText').textContent = t.navTuvi;
+      document.getElementById('modeWifeBtn').textContent = t.wifeBtn;
+      document.getElementById('modePartnerBtn').textContent = t.partnerBtn;
+      document.getElementById('uiUploadImgBtn').textContent = t.uploadBtn;
+      document.getElementById('userInput').placeholder = t.placeholder;
+      document.getElementById('uiSample1').textContent = t.sample1Btn;
+      document.getElementById('uiSample2').textContent = t.sample2Btn;
+      document.getElementById('uiSosLabel').textContent = t.sosLabel;
+      document.getElementById('uiDeepLabel').textContent = t.deepLabel;
+      document.getElementById('uiJournalTitle').textContent = t.journalTitle;
+      document.getElementById('uiJournalDesc').textContent = t.journalDesc;
+      document.getElementById('synthesizeBtn').textContent = t.synthBtn;
+      document.getElementById('searchInput').placeholder = t.searchPlaceholder;
+    }
+
+    function setSample(num) {
+      const t = I18N[currentLang] || I18N.vi;
+      document.getElementById('userInput').value = num === 1 ? t.sample1Text : t.sample2Text;
+    }
+
+    function togglePanel(panelId) {
+      document.getElementById(panelId).classList.toggle('hidden');
+    }
+
+    function setContextMode(mode) {
+      contextMode = mode;
+      const wifeBtn = document.getElementById('modeWifeBtn');
+      const partnerBtn = document.getElementById('modePartnerBtn');
+      if (mode === 'wife') {
+        wifeBtn.className = 'py-2 px-3 rounded-xl text-xs font-semibold bg-gradient-to-r from-rose-500/25 to-pink-500/25 text-pink-200 border border-pink-500/30 transition';
+        partnerBtn.className = 'py-2 px-3 rounded-xl text-xs font-medium text-slate-400 hover:text-slate-200 transition';
+      } else {
+        partnerBtn.className = 'py-2 px-3 rounded-xl text-xs font-semibold bg-gradient-to-r from-indigo-500/25 to-purple-500/25 text-indigo-200 border border-indigo-500/30 transition';
+        wifeBtn.className = 'py-2 px-3 rounded-xl text-xs font-medium text-slate-400 hover:text-slate-200 transition';
+      }
+    }
+
+    function handleImageUpload(event) {
+      const file = event.target.files[0];
+      if (file) processImageFile(file);
+    }
+
     function clearImage() {
       uploadedImageBase64 = null;
       document.getElementById('chatImageInput').value = '';
       document.getElementById('imagePreviewBox').classList.add('hidden');
+      document.getElementById('uploadDropzone').classList.remove('hidden');
     }
 
-    function updateBadge(gKey, token) {
-      const badge = document.getElementById('syncStatusBadge');
+    function updateStatusDot(gKey, token) {
+      const dot = document.getElementById('syncStatusDot');
       if (gKey && token && token.trim().length > 10) {
-        badge.textContent = '🟢 Auto-Sync ON';
-        badge.className = 'text-xs px-2.5 py-1 rounded-full bg-emerald-500/15 text-emerald-300 border border-emerald-500/30';
+        dot.className = 'w-2.5 h-2.5 rounded-full bg-emerald-400 shadow-[0_0_8px_#34d399] inline-block mr-1';
       } else {
-        badge.textContent = '🟡 Setup API';
-        badge.className = 'text-xs px-2.5 py-1 rounded-full bg-amber-500/15 text-amber-300 border border-amber-500/30';
+        dot.className = 'w-2.5 h-2.5 rounded-full bg-amber-400 inline-block mr-1';
       }
     }
 
@@ -442,11 +549,10 @@
       const ghToken = document.getElementById('githubToken').value.trim();
       localStorage.setItem('GMPN_GEMINI_KEY', gKey);
       localStorage.setItem('GMPN_GITHUB_TOKEN', ghToken);
-      updateBadge(gKey, ghToken);
+      updateStatusDot(gKey, ghToken);
       if (gKey && ghToken) {
         document.getElementById('settingsPanel').classList.add('hidden');
       }
-      alert('Saved!');
     }
 
     function saveProfileBridge() {
@@ -454,15 +560,12 @@
       const profile = document.getElementById('baseProfileText').value.trim();
       localStorage.setItem('GMPN_TUVI_URL', url);
       localStorage.setItem('GMPN_BASE_PROFILE', profile);
-      alert('Saved Profile!');
+      document.getElementById('tuviBridgePanel').classList.add('hidden');
     }
 
     async function fetchTuViFromUrl() {
       const url = document.getElementById('tuviJsonUrl').value.trim();
-      if (!url) {
-        alert('Vui lòng dán đường dẫn JSON từ kho Tử Vi!');
-        return;
-      }
+      if (!url) { alert('Vui lòng dán đường dẫn JSON từ kho Tử Vi!'); return; }
       try {
         const res = await fetch(`${url}?t=${Date.now()}`);
         if (!res.ok) throw new Error(`HTTP ${res.status}`);
@@ -478,23 +581,59 @@
       const summary = document.getElementById('personaSummaryContent').textContent.trim();
       if (!summary) return;
       const current = document.getElementById('baseProfileText').value.trim();
-      document.getElementById('baseProfileText').value = current ? `${current}\n\n--- SUMMARY ---\n${summary}` : summary;
-      saveProfileBridge();
+      document.getElementById('baseProfileText').value = current ? `${current}\n\n--- CHÂN DUNG ---\n${summary}` : summary;
+      localStorage.setItem('GMPN_BASE_PROFILE', document.getElementById('baseProfileText').value);
+      alert('Đã ghim Chân Dung Tính Cách làm kiến thức nền!');
+    }
+
+    function copyTextDirect(text, btnEl) {
+      navigator.clipboard.writeText(text).then(() => {
+        if (btnEl) {
+          const old = btnEl.textContent;
+          btnEl.textContent = '✅ Đã copy';
+          setTimeout(() => { btnEl.textContent = old; }, 1500);
+        }
+      });
     }
 
     function copyResultText() {
-      const text = document.getElementById('aiOutput').textContent;
-      navigator.clipboard.writeText(text).then(() => alert('Copied!'));
+      copyTextDirect(document.getElementById('aiOutput').textContent, document.getElementById('uiCopyBtn'));
     }
 
-    function utf8ToBase64(str) {
-      return btoa(unescape(encodeURIComponent(str)));
+    function extractQuickReplyCards(replyText) {
+      const container = document.getElementById('replyCardsContainer');
+      const wrapper = document.getElementById('quickReplyCards');
+      container.innerHTML = '';
+
+      const matches = [...replyText.matchAll(/[“"]([^”"\n]{15,350})[”"]/g)].map(m => m[1].trim());
+      const uniqueReplies = [...new Set(matches)].slice(0, 3);
+
+      if (!uniqueReplies.length) {
+        wrapper.classList.add('hidden');
+        return;
+      }
+
+      wrapper.classList.remove('hidden');
+      uniqueReplies.forEach((quote) => {
+        const card = document.createElement('div');
+        card.className = 'p-3 rounded-2xl bg-slate-950/80 border border-pink-500/20 flex items-start justify-between gap-3';
+        const p = document.createElement('p');
+        p.className = 'text-xs text-slate-200 leading-relaxed italic';
+        p.textContent = `“${quote}”`;
+
+        const btn = document.createElement('button');
+        btn.className = 'shrink-0 px-2.5 py-1.5 rounded-xl bg-pink-500/20 hover:bg-pink-500/30 text-[11px] font-semibold text-pink-200 border border-pink-500/30 transition';
+        btn.textContent = '📋 Copy';
+        btn.onclick = () => copyTextDirect(quote, btn);
+
+        card.appendChild(p);
+        card.appendChild(btn);
+        container.appendChild(card);
+      });
     }
 
-    function base64ToUtf8(str) {
-      return decodeURIComponent(escape(atob(str)));
-    }
-
+    function utf8ToBase64(str) { return btoa(unescape(encodeURIComponent(str))); }
+    function base64ToUtf8(str) { return decodeURIComponent(escape(atob(str))); }
     function escapeHtml(text) {
       const div = document.createElement('div');
       div.textContent = text || '';
@@ -508,14 +647,14 @@
           headers: { 'Accept': 'application/vnd.github.raw+json' }
         });
         if (!res.ok) {
-          listEl.innerHTML = '<p class="text-xs text-slate-400">Chưa có dữ liệu trên GitHub.</p>';
+          listEl.innerHTML = '<p class="text-xs text-slate-500 text-center py-4">Chưa có ghi chép nào. Hãy bắt đầu trải nghiệm đầu tiên!</p>';
           return;
         }
         const items = await res.json();
         cachedKnowledge = Array.isArray(items) ? items : [];
         renderKnowledgeList();
       } catch (e) {
-        listEl.innerHTML = '<p class="text-xs text-slate-400">Ready.</p>';
+        listEl.innerHTML = '<p class="text-xs text-slate-500 text-center py-4">Sẵn sàng đồng bộ.</p>';
       }
     }
 
@@ -533,17 +672,17 @@
         .reverse();
 
       if (!filtered.length) {
-        listEl.innerHTML = '<p class="text-xs text-slate-400">Empty.</p>';
+        listEl.innerHTML = '<p class="text-xs text-slate-500 text-center py-4">Không tìm thấy ghi chép phù hợp.</p>';
         return;
       }
 
       listEl.innerHTML = filtered.map(item => `
-        <div class="p-3.5 rounded-xl bg-slate-900/85 border border-slate-800">
-          <div class="flex items-start justify-between gap-2 text-xs text-pink-400 mb-1.5">
-            <span class="font-semibold">📌 ${escapeHtml(item.situation)}</span>
+        <div class="p-4 rounded-2xl bg-slate-950/70 border border-slate-800/90 hover:border-pink-500/20 transition">
+          <div class="flex items-start justify-between gap-2 text-xs text-pink-300 mb-1.5">
+            <span class="font-semibold leading-snug">📌 ${escapeHtml(item.situation)}</span>
             <div class="flex items-center gap-2 shrink-0">
-              <span class="text-slate-500">${escapeHtml(item.date || '')}</span>
-              <button onclick="deleteEntryFromGitHub(${item.originalIndex})" class="text-slate-500 hover:text-rose-400">🗑️</button>
+              <span class="text-[11px] text-slate-500">${escapeHtml(item.date || '')}</span>
+              <button onclick="deleteEntryFromGitHub(${item.originalIndex})" class="text-slate-600 hover:text-rose-400 transition">🗑️</button>
             </div>
           </div>
           <p class="text-xs text-slate-300 whitespace-pre-line leading-relaxed">${escapeHtml(item.analysis)}</p>
@@ -568,11 +707,7 @@
         if (getRes.ok) {
           const existing = await getRes.json();
           fileSha = existing.sha;
-          try {
-            currentItems = JSON.parse(base64ToUtf8(existing.content));
-          } catch (_) {
-            currentItems = [];
-          }
+          try { currentItems = JSON.parse(base64ToUtf8(existing.content)); } catch (_) { currentItems = []; }
         }
 
         const updatedItems = mutatorFn(currentItems);
@@ -607,12 +742,9 @@
     }
 
     async function deleteEntryFromGitHub(indexToDelete) {
-      if (!confirm('Xóa mục này / Delete this entry?')) return;
+      if (!confirm('Xóa ghi chép này?')) return;
       try {
-        await mutateGitHubData(
-          (items) => items.filter((_, idx) => idx !== indexToDelete),
-          'Delete entry'
-        );
+        await mutateGitHubData((items) => items.filter((_, idx) => idx !== indexToDelete), 'Delete entry');
       } catch (e) {
         alert('Error: ' + e.message);
       }
@@ -623,17 +755,13 @@
       const listRes = await fetch(`https://generativelanguage.googleapis.com/v1beta/models?key=${encodeURIComponent(apiKey)}`);
       const listData = await listRes.json();
 
-      if (!listRes.ok) {
-        throw new Error(listData?.error?.message || `Invalid API Key (HTTP ${listRes.status})`);
-      }
+      if (!listRes.ok) throw new Error(listData?.error?.message || `Invalid API Key (HTTP ${listRes.status})`);
 
       const validModels = (listData.models || [])
         .filter(m => (m.supportedGenerationMethods || []).includes('generateContent'))
         .map(m => m.name);
 
-      if (!validModels.length) {
-        throw new Error('No active models found.');
-      }
+      if (!validModels.length) throw new Error('No active models found.');
 
       const preferred = validModels.find(n => n.includes('2.5-flash') && !n.includes('lite'))
         || validModels.find(n => n.includes('flash'))
@@ -645,9 +773,7 @@
       for (const modelName of orderedModels) {
         const supportsThinking = modelName.includes('2.5') || modelName.includes('3');
         const payload = {
-          systemInstruction: {
-            parts: [{ text: t.aiLangInstruction }]
-          },
+          systemInstruction: { parts: [{ text: t.aiLangInstruction }] },
           contents: [{ parts }],
           safetySettings: [
             { category: 'HARM_CATEGORY_HARASSMENT', threshold: 'BLOCK_NONE' },
@@ -656,9 +782,7 @@
             { category: 'HARM_CATEGORY_DANGEROUS_CONTENT', threshold: 'BLOCK_NONE' }
           ]
         };
-        if (supportsThinking) {
-          payload.generationConfig = { thinkingConfig: { thinkingBudget: 0 } };
-        }
+        if (supportsThinking) payload.generationConfig = { thinkingConfig: { thinkingBudget: 0 } };
 
         const res = await fetch(`https://generativelanguage.googleapis.com/v1beta/${modelName}:generateContent?key=${encodeURIComponent(apiKey)}`, {
           method: 'POST',
@@ -689,67 +813,65 @@
 
       if (!apiKey) {
         document.getElementById('settingsPanel').classList.remove('hidden');
-        alert('Please enter Google Gemini API Key first!');
+        alert('Vui lòng nhập Google Gemini API Key trước!');
         return;
       }
       if (!input && !uploadedImageBase64) {
-        alert('Please enter text or upload a screenshot!');
+        alert('Vui lòng nhập nội dung hoặc chọn/dán ảnh chụp màn hình!');
         return;
       }
 
       const btn = mode === 'sos' ? document.getElementById('sosBtn') : document.getElementById('analyzeBtn');
-      const originalBtnText = btn.textContent;
+      const oldHtml = btn.innerHTML;
       btn.disabled = true;
-      btn.textContent = '⏳ ...';
+      btn.innerHTML = '<span>⏳</span><span>...</span>';
 
       const roleContext = contextMode === 'wife'
         ? 'Context: Husband trying to empathetically understand and love his wife deeply (respectful, warm, supportive, never manipulative).'
         : 'Context: Communication with a female business partner or colleague (polite, respectful, culturally nuanced).';
 
-      const profileNote = baseProfile
-        ? `\n[Background Profile / Destiny Chart Summary]:\n${baseProfile}\n`
-        : '';
+      const profileNote = baseProfile ? `\n[Background Profile / Destiny Chart Summary]:\n${baseProfile}\n` : '';
 
       const prompt = mode === 'sos'
         ? `You are an empathy & relationship expert from "Giải Mã Phụ Nữ 24/7" (Author: Sandy Thảo Nguyên). ${roleContext}${profileNote}
 ${t.aiLangInstruction}
-Provide an ultra-concise 10-SECOND SOS RESCUE with 3 bullet points:
+Provide an ultra-concise 10-SECOND SOS RESCUE with 3 bullet points (put the ready-to-send message inside double quotes "..." so the app can create a quick-copy button):
 • Emotional Thermometer (Level 1-5) & What she truly needs right now:
 • What to strictly AVOID saying right now:
-• Ready-to-send warm reply:
+• Ready-to-send warm reply: "..."
 
 Situation: "${input || 'Analyze the attached screenshot'}"`
         : `You are an empathy & relationship expert from "Giải Mã Phụ Nữ 24/7" (Author: Sandy Thảo Nguyên). ${roleContext}${profileNote}
 ${t.aiLangInstruction}
-Provide a clear, warm, practical analysis with 4 sections:
+Provide a clear, warm, practical analysis with 4 sections (put each suggested reply inside double quotes "..." so the app can extract quick-copy buttons):
 1. 🌡️ Emotional Thermometer (Level 1-5) & Hidden Subtext (integrating profile/destiny context if provided)
 2. 🚧 Communication Mismatches to Avoid
-3. 💬 3 Natural Reply Options (Warm & Caring / Mature & Responsible / Lighthearted Icebreaker)
+3. 💬 3 Natural Reply Options (Warm & Caring / Mature & Responsible / Lighthearted Icebreaker) — enclose each reply in "..."
 4. 🎁 1 Practical Caring Action
 
 Situation: "${input || 'Analyze the attached screenshot'}"`;
 
       const parts = [{ text: prompt }];
-      if (uploadedImageBase64) {
-        parts.push({ inline_data: { mime_type: uploadedImageMime, data: uploadedImageBase64 } });
-      }
+      if (uploadedImageBase64) parts.push({ inline_data: { mime_type: uploadedImageMime, data: uploadedImageBase64 } });
 
       try {
         const reply = await callGeminiSmart(apiKey, parts);
         const statusEl = document.getElementById('pushResultMsg');
 
+        document.getElementById('resultTitle').textContent = mode === 'sos' ? '⚡ Cứu Nguy Giao Tiếp 10 Giây' : '💡 Góc Nhìn Thấu Cảm & Gợi Ý';
         document.getElementById('resultBox').classList.remove('hidden');
         document.getElementById('aiOutput').textContent = reply;
+        extractQuickReplyCards(reply);
 
         if (document.getElementById('autoPushToggle').checked && mode === 'deep') {
-          statusEl.textContent = '⏳ Syncing...';
+          statusEl.textContent = '⏳ Đang lưu vào nhật ký...';
           const nowStr = new Date().toLocaleString('vi-VN');
-          const prefix = contextMode === 'wife' ? '[Wife] ' : '[Partner] ';
+          const prefix = contextMode === 'wife' ? '[Vợ Yêu] ' : '[Đối Tác] ';
           const ok = await mutateGitHubData(
             (items) => {
               items.push({
                 date: nowStr,
-                situation: `[${currentLang.toUpperCase()}] ` + prefix + (input || 'Screenshot analysis'),
+                situation: `[${currentLang.toUpperCase()}] ` + prefix + (input || 'Phân tích ảnh chụp màn hình'),
                 analysis: reply
               });
               return items;
@@ -757,33 +879,27 @@ Situation: "${input || 'Analyze the attached screenshot'}"`;
             `Auto-sync (${currentLang.toUpperCase()} - ${nowStr})`
           );
           if (ok) {
-            statusEl.textContent = '✅ Saved to GitHub!';
-            statusEl.className = 'text-xs text-emerald-400 font-semibold';
+            statusEl.textContent = '✅ Đã lưu vào Nhật ký';
+            statusEl.className = 'text-[11px] text-emerald-400 font-medium block mt-0.5';
           }
         } else if (mode === 'sos') {
-          statusEl.textContent = '⚡ SOS Mode';
-          statusEl.className = 'text-xs text-amber-300';
+          statusEl.textContent = '⚡ Chế độ phản hồi nhanh';
+          statusEl.className = 'text-[11px] text-amber-300 block mt-0.5';
         }
       } catch (e) {
         document.getElementById('resultBox').classList.remove('hidden');
         document.getElementById('aiOutput').textContent = e.message;
       } finally {
         btn.disabled = false;
-        btn.textContent = originalBtnText;
+        btn.innerHTML = oldHtml;
       }
     }
 
     async function synthesizePersonality() {
       const apiKey = document.getElementById('geminiKey').value.trim();
       const t = I18N[currentLang] || I18N.vi;
-      if (!apiKey) {
-        alert('Please enter Google Gemini API Key first!');
-        return;
-      }
-      if (!cachedKnowledge.length) {
-        alert('Journal is empty!');
-        return;
-      }
+      if (!apiKey) { alert('Vui lòng nhập Google Gemini API Key trước!'); return; }
+      if (!cachedKnowledge.length) { alert('Nhật ký chưa có dữ liệu!'); return; }
 
       const btn = document.getElementById('synthesizeBtn');
       const oldText = btn.textContent;
