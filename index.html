@@ -592,7 +592,6 @@
       copyTextDirect(document.getElementById('aiOutput').textContent, document.getElementById('uiCopyBtn'));
     }
 
-    // Trích xuất chính xác các câu nhắn được bọc trong cặp thẻ [[MSG]]...[[/MSG]]
     function processAndRenderReply(rawReply) {
       const container = document.getElementById('replyCardsContainer');
       const wrapper = document.getElementById('quickReplyCards');
@@ -608,7 +607,6 @@
         }
       }
 
-      // Làm sạch thẻ [[MSG]] và dấu ** thừa khi hiển thị văn bản chính
       const displayReply = rawReply
         .replace(/\[\[MSG\]\]/g, '“')
         .replace(/\[\[\/MSG\]\]/g, '”')
@@ -766,25 +764,56 @@
       const listRes = await fetch(`https://generativelanguage.googleapis.com/v1beta/models?key=${encodeURIComponent(apiKey)}`);
       const listData = await listRes.json();
 
-      if (!listRes.ok) throw new Error(listData?.error?.message || `Invalid API Key (HTTP ${listRes.status})`);
+      if (!listRes.ok) {
+        console.error('Gemini listModels error:', listData);
+        throw new Error('Kết nối AI chưa hợp lệ hoặc đã hết hạn. Vui lòng kiểm tra lại cấu hình.');
+      }
+
+      const excludedKeywords = ['tts', 'audio', 'image', 'imagen', 'veo', 'embedding', 'aqa', 'robotics', 'computer'];
 
       const validModels = (listData.models || [])
-        .filter(m => (m.supportedGenerationMethods || []).includes('generateContent'))
+        .filter(m => {
+          const methods = m.supportedGenerationMethods || [];
+          const name = (m.name || '').toLowerCase();
+          const isExcluded = excludedKeywords.some(k => name.includes(k));
+          return methods.includes('generateContent') && !isExcluded;
+        })
         .map(m => m.name);
 
-      if (!validModels.length) throw new Error('No active models found.');
+      const fallbackPool = [
+        'models/gemini-2.5-flash',
+        'models/gemini-2.0-flash',
+        'models/gemini-1.5-flash'
+      ];
 
-      const preferred = validModels.find(n => n.includes('2.5-flash') && !n.includes('lite'))
-        || validModels.find(n => n.includes('flash'))
-        || validModels[0];
+      const orderedModels = [];
+      for (const preferred of fallbackPool) {
+        if (validModels.includes(preferred) && !orderedModels.includes(preferred)) {
+          orderedModels.push(preferred);
+        }
+      }
+      for (const modelName of validModels) {
+        const lower = (modelName || '').toLowerCase();
+        if (!orderedModels.includes(modelName) && !lower.includes('lite') && !lower.includes('8b')) {
+          orderedModels.push(modelName);
+        }
+      }
+      for (const preferred of fallbackPool) {
+        if (!orderedModels.includes(preferred)) {
+          orderedModels.push(preferred);
+        }
+      }
 
-      const orderedModels = [preferred, ...validModels.filter(n => n !== preferred)].slice(0, 4);
-      let errors = [];
+      let lastError = null;
 
-      for (const modelName of orderedModels) {
+      for (const modelName of orderedModels.slice(0, 4)) {
         const supportsThinking = modelName.includes('2.5') || modelName.includes('3');
         const payload = {
-          systemInstruction: { parts: [{ text: t.aiLangInstruction + ' KHÔNG dùng dấu sao ** để in đậm. Chỉ bọc các câu nhắn gợi ý gửi cho đối phương trong cặp thẻ [[MSG]]...[[/MSG]].' }] },
+          systemInstruction: {
+            parts: [{
+              text: t.aiLangInstruction + ' KHÔNG dùng dấu sao ** để in đậm. Chỉ bọc các câu nhắn gợi ý gửi cho đối phương trong cặp thẻ [[MSG]]...[[/MSG]].'
+            }]
+          },
           contents: [{ parts }],
           safetySettings: [
             { category: 'HARM_CATEGORY_HARASSMENT', threshold: 'BLOCK_NONE' },
@@ -793,27 +822,48 @@
             { category: 'HARM_CATEGORY_DANGEROUS_CONTENT', threshold: 'BLOCK_NONE' }
           ]
         };
-        if (supportsThinking) payload.generationConfig = { thinkingConfig: { thinkingBudget: 0 } };
 
-        const res = await fetch(`https://generativelanguage.googleapis.com/v1beta/${modelName}:generateContent?key=${encodeURIComponent(apiKey)}`, {
-          method: 'POST',
-          headers: { 'Content-Type': 'application/json' },
-          body: JSON.stringify(payload)
-        });
-        const data = await res.json();
-        const candidate = data?.candidates?.[0];
-
-        if (res.ok && candidate?.content?.parts) {
-          const finalText = candidate.content.parts
-            .filter(p => !p.thought && p.text)
-            .map(p => p.text)
-            .join('\n')
-            .trim();
-          if (finalText) return finalText;
+        if (supportsThinking) {
+          payload.generationConfig = { thinkingConfig: { thinkingBudget: 0 } };
         }
-        errors.push(`[${modelName}]: ${data?.error?.message || res.status}`);
+
+        for (let retry = 0; retry < 2; retry++) {
+          try {
+            const res = await fetch(`https://generativelanguage.googleapis.com/v1beta/${modelName}:generateContent?key=${encodeURIComponent(apiKey)}`, {
+              method: 'POST',
+              headers: { 'Content-Type': 'application/json' },
+              body: JSON.stringify(payload)
+            });
+            const data = await res.json();
+            const candidate = data?.candidates?.[0];
+
+            if (res.ok && candidate?.content?.parts) {
+              const finalText = candidate.content.parts
+                .filter(p => !p.thought && p.text)
+                .map(p => p.text)
+                .join('\n')
+                .trim();
+              if (finalText) return finalText;
+            }
+
+            lastError = data?.error?.message || `HTTP ${res.status}`;
+            console.warn(`Model ${modelName} (lần ${retry + 1}) gặp sự cố:`, lastError);
+
+            if (res.status === 429 || res.status === 503) {
+              await new Promise(r => setTimeout(r, 800 * (retry + 1)));
+              continue;
+            }
+            break;
+          } catch (err) {
+            lastError = err.message;
+            console.warn(`Lỗi mạng với model ${modelName}:`, lastError);
+            await new Promise(r => setTimeout(r, 600));
+          }
+        }
       }
-      throw new Error(errors.join('\n'));
+
+      console.error('Tất cả model đều thất bại. Chi tiết cuối:', lastError);
+      throw new Error('Hệ thống AI đang bận hoặc tạm chạm hạn mức. Anh/chị vui lòng thử lại sau ít phút nhé!');
     }
 
     async function analyzeSituation(mode = 'deep') {
