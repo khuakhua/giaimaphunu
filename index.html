@@ -3,7 +3,7 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
-  <title>Giải Mã Phụ Nữ 24/7 — Trợ Lý Thấu Cảm Đa Thiết Bị (v6.2 Precision)</title>
+  <title>Giải Mã Phụ Nữ 24/7 — Trợ Lý Tâm Lý Thích Ứng (v8.0 World-Class)</title>
   <script src="https://cdn.tailwindcss.com"></script>
   <link href="https://fonts.googleapis.com/css2?family=Be+Vietnam+Pro:wght@400;500;600;700&family=Noto+Sans+TC:wght@400;500;700&family=Noto+Sans+JP:wght@400;500;700&family=Noto+Sans+KR:wght@400;500;700&display=swap" rel="stylesheet">
   <style>
@@ -14,14 +14,14 @@
       -webkit-tap-highlight-color: transparent;
     }
     .luxury-card {
-      background: rgba(17, 24, 39, 0.72);
+      background: rgba(17, 24, 39, 0.74);
       backdrop-filter: blur(16px);
       -webkit-backdrop-filter: blur(16px);
-      border: 1px solid rgba(244, 114, 182, 0.14);
+      border: 1px solid rgba(244, 114, 182, 0.15);
       box-shadow: 0 10px 30px -10px rgba(0, 0, 0, 0.55);
     }
     .sticky-topbar {
-      background: rgba(9, 13, 22, 0.85);
+      background: rgba(9, 13, 22, 0.86);
       backdrop-filter: blur(18px);
       -webkit-backdrop-filter: blur(18px);
       border-bottom: 1px solid rgba(255, 255, 255, 0.07);
@@ -67,7 +67,7 @@
     <!-- Header -->
     <header class="text-center mb-7">
       <div class="inline-flex items-center gap-1.5 px-3.5 py-1 rounded-full bg-pink-500/10 border border-pink-500/25 text-pink-300 text-[11px] font-medium tracking-wide mb-3">
-        <span id="uiBadgeText">✨ Trợ Lý Tâm Lý & Nhật Ký Thấu Cảm 24/7</span>
+        <span id="uiBadgeText">✨ Trợ Lý Tâm Lý Thích Ứng & Nhật Ký Thấu Cảm 24/7</span>
       </div>
       <h1 id="uiMainTitle" class="text-3xl md:text-4xl font-bold tracking-tight bg-gradient-to-r from-rose-300 via-pink-200 to-indigo-300 bg-clip-text text-transparent">
         Giải Mã Phụ Nữ 24/7
@@ -156,7 +156,7 @@
         <button onclick="clearImage()" class="absolute top-3 right-3 w-7 h-7 rounded-full bg-rose-600/90 text-white text-xs font-bold shadow-lg">✕</button>
       </div>
 
-      <textarea id="userInput" rows="3" placeholder="Nhập câu nói của cô ấy hoặc bối cảnh cuộc trò chuyện (có thể để trống nếu đã chọn/dán ảnh)..." class="w-full p-3.5 rounded-2xl bg-slate-950/75 border border-slate-800 text-sm text-slate-100 placeholder-slate-500 focus:outline-none focus:border-pink-500/60 transition"></textarea>
+      <textarea id="userInput" rows="3" placeholder="Nhập câu nói của cô ấy, bối cảnh cuộc trò chuyện hoặc suy nghĩ hiện tại của anh..." class="w-full p-3.5 rounded-2xl bg-slate-950/75 border border-slate-800 text-sm text-slate-100 placeholder-slate-500 focus:outline-none focus:border-pink-500/60 transition"></textarea>
 
       <div class="flex items-center gap-2 mt-2.5 overflow-x-auto pb-1 text-[11px] text-slate-400">
         <span class="shrink-0">Thử nhanh:</span>
@@ -166,28 +166,77 @@
         <button onclick="setSample(2)" id="uiSample2" class="shrink-0 px-2.5 py-1 rounded-full bg-slate-900/90 hover:bg-slate-800 border border-slate-800 text-slate-300 transition">
           Đề cao chữ Trách Nhiệm
         </button>
+        <button onclick="setSample(3)" id="uiSample3" class="shrink-0 px-2.5 py-1 rounded-full bg-slate-900/90 hover:bg-slate-800 border border-slate-800 text-slate-300 transition">
+          Soi góc nhìn trước khi nhắn
+        </button>
       </div>
 
-      <div class="grid grid-cols-5 gap-2.5 mt-4">
-        <button id="sosBtn" onclick="analyzeSituation('sos')" class="col-span-2 coral-sos-btn py-3 px-3 rounded-2xl font-semibold text-xs text-white transition flex items-center justify-center gap-1.5">
+      <div class="grid grid-cols-1 sm:grid-cols-6 gap-2.5 mt-4">
+        <button id="sosBtn" onclick="analyzeSituation('sos')" class="sm:col-span-2 coral-sos-btn py-3 px-3 rounded-2xl font-semibold text-xs text-white transition flex items-center justify-center gap-1.5">
           <span>⚡</span><span id="uiSosLabel">SOS 10 Giây</span>
         </button>
-        <button id="analyzeBtn" onclick="analyzeSituation('deep')" class="col-span-3 rose-gold-btn py-3 px-4 rounded-2xl font-semibold text-xs md:text-sm text-white transition flex items-center justify-center gap-1.5">
+        <button id="analyzeBtn" onclick="analyzeSituation('deep')" class="sm:col-span-2 rose-gold-btn py-3 px-3 rounded-2xl font-semibold text-xs text-white transition flex items-center justify-center gap-1.5">
           <span>✨</span><span id="uiDeepLabel">Thấu Cảm Sâu</span>
         </button>
+        <button id="criticBtn" onclick="analyzeSituation('critic')" class="sm:col-span-2 py-3 px-3 rounded-2xl font-semibold text-xs text-indigo-100 bg-indigo-600/40 hover:bg-indigo-600/60 border border-indigo-400/30 transition flex items-center justify-center gap-1.5">
+          <span>🔍</span><span>Phản Biện</span>
+        </button>
+      </div>
+
+      <div class="mt-3">
+        <button id="liveVoiceBtn" onclick="toggleLiveCoachPanel()" class="w-full py-3 px-4 rounded-2xl font-semibold text-xs md:text-sm text-emerald-100 bg-gradient-to-r from-emerald-600/35 via-teal-600/35 to-cyan-600/35 hover:from-emerald-600/50 hover:to-cyan-600/50 border border-emerald-400/35 transition flex items-center justify-center gap-2">
+          <span>🎙️</span><span>Trò Chuyện Trực Tiếp Với AI Tâm Lý (Không Cần Chụp Ảnh)</span>
+        </button>
+      </div>
+
+      <!-- Khung Hội Thoại Trực Tiếp 2 Chiều -->
+      <div id="liveCoachPanel" class="hidden mt-4 p-4 rounded-2xl bg-slate-950/90 border border-emerald-500/35 space-y-3">
+        <div class="flex flex-wrap items-center justify-between gap-2 border-b border-slate-800 pb-2.5">
+          <div class="flex items-center gap-2">
+            <span id="livePulseDot" class="w-2.5 h-2.5 rounded-full bg-emerald-400"></span>
+            <span class="text-xs font-bold text-emerald-300">LIVE COACH • CỐ VẤN TÂM LÝ THỜI GIAN THỰC</span>
+          </div>
+          <div class="flex items-center gap-2">
+            <label class="inline-flex items-center gap-1 text-[11px] text-slate-300 cursor-pointer">
+              <input id="voiceAutoSpeak" type="checkbox" checked class="rounded text-emerald-500" />
+              <span>🔊 AI đọc lời khuyên</span>
+            </label>
+            <button onclick="stopSpeechNow()" title="Dừng đọc" class="text-[11px] px-2 py-1 rounded-lg bg-slate-800 text-amber-300 hover:text-white">⏹</button>
+            <button onclick="resetLiveSession()" class="text-[11px] px-2 py-1 rounded-lg bg-slate-800 text-slate-300 hover:text-white">↺ Mới</button>
+          </div>
+        </div>
+
+        <div id="liveChatHistory" class="space-y-2.5 max-h-72 overflow-y-auto pr-1 text-xs">
+          <div class="p-3 rounded-xl bg-emerald-950/40 border border-emerald-500/20 text-emerald-200 leading-relaxed">
+            Chào anh! Hãy bấm <strong>Nhấn Để Nói</strong> (hoặc gõ nhanh vài chữ) kể tình huống đang diễn ra — em sẽ tự bắt sắc thái cảm xúc và cố vấn trực tiếp cho anh.
+          </div>
+        </div>
+
+        <div class="flex items-center gap-2 pt-1">
+          <button id="micRecordBtn" onclick="toggleMicInput()" class="shrink-0 px-3.5 py-2.5 rounded-xl bg-rose-600 hover:bg-rose-500 text-xs font-semibold text-white transition flex items-center gap-1.5">
+            <span>🎤</span><span id="micBtnLabel">Nhấn Để Nói</span>
+          </button>
+          <input id="liveQuickInput" onkeydown="if(event.key==='Enter') sendLiveTurn()" type="text" placeholder="Hoặc nói/nhập nhanh điều anh đang băn khoăn..." class="flex-1 px-3 py-2.5 rounded-xl bg-slate-900 border border-slate-700 text-xs text-slate-100 focus:outline-none focus:border-emerald-400" />
+          <button onclick="sendLiveTurn()" class="shrink-0 px-3.5 py-2.5 rounded-xl bg-emerald-600 hover:bg-emerald-500 text-xs font-semibold text-white">Gửi</button>
+        </div>
       </div>
     </section>
 
     <!-- Kết Quả Giải Mã + Thẻ Copy 1 Chạm Chuẩn Xác -->
     <section id="resultBox" class="hidden luxury-card rounded-3xl p-5 md:p-6 mb-6 border-pink-500/30">
-      <div class="flex items-center justify-between gap-2 mb-4 pb-3 border-b border-slate-800">
+      <div class="flex flex-wrap items-center justify-between gap-2 mb-4 pb-3 border-b border-slate-800">
         <div>
           <h3 id="resultTitle" class="font-bold text-pink-300 text-base">💡 Góc Nhìn Thấu Cảm</h3>
           <span id="pushResultMsg" class="text-[11px] text-emerald-400 font-medium block mt-0.5"></span>
         </div>
-        <button onclick="copyResultText()" id="uiCopyBtn" class="px-3 py-1.5 rounded-xl bg-slate-900 hover:bg-slate-800 text-xs text-slate-300 border border-slate-800">
-          📋 Copy hết
-        </button>
+        <div class="flex items-center gap-2">
+          <button onclick="continueResultInLiveCoach()" class="px-3 py-1.5 rounded-xl bg-emerald-500/15 hover:bg-emerald-500/25 text-xs text-emerald-200 border border-emerald-500/30">
+            🎙️ Hỏi tiếp trực tiếp
+          </button>
+          <button onclick="copyResultText()" id="uiCopyBtn" class="px-3 py-1.5 rounded-xl bg-slate-900 hover:bg-slate-800 text-xs text-slate-300 border border-slate-800">
+            📋 Copy hết
+          </button>
+        </div>
       </div>
 
       <div id="aiOutput" class="space-y-3 text-sm leading-relaxed text-slate-200 whitespace-pre-line"></div>
@@ -244,111 +293,130 @@
     let contextMode = 'wife';
     let currentLang = 'vi';
     let cachedKnowledge = [];
+    let cachedOrderedModels = null;
+    let liveConversationTurns = [];
+    let speechRecognizer = null;
+    let isListeningMic = false;
 
     const I18N = {
       vi: {
-        badge: '✨ Trợ Lý Tâm Lý & Nhật Ký Thấu Cảm 24/7',
+        badge: '✨ Trợ Lý Tâm Lý Thích Ứng & Nhật Ký Thấu Cảm 24/7',
         title: 'Giải Mã Phụ Nữ 24/7',
         subtitle: 'Hành trình học cách yêu thương và thấu hiểu tinh tế • Tác giả: Sandy Thảo Nguyên',
         navTuvi: 'Tử Vi',
         wifeBtn: '❤️ Vợ Yêu (Gia đình)',
         partnerBtn: '🤝 Đối Tác / Bạn Bè Nữ',
         uploadBtn: 'Chạm chọn ảnh hoặc nhấn Ctrl+V / Cmd+V để dán ảnh',
-        placeholder: 'Nhập câu nói của cô ấy hoặc bối cảnh cuộc trò chuyện (có thể để trống nếu đã chọn/dán ảnh)...',
+        placeholder: 'Nhập câu nói của cô ấy, bối cảnh cuộc trò chuyện hoặc suy nghĩ hiện tại của anh...',
         sample1Btn: '"Em không sao đâu..."',
         sample1Text: 'Em không sao đâu, hơi mệt chút thôi. Anh cứ làm việc tiếp đi.',
         sample2Btn: 'Đề cao chữ Trách Nhiệm',
         sample2Text: 'Nghĩa vợ chồng quan trọng nhất là hai chữ TRÁCH NHIỆM, không phải lời nói chót lưỡi đầu môi.',
+        sample3Btn: 'Soi góc nhìn trước khi nhắn',
+        sample3Text: 'Mình đang thấy cô ấy ít nói hơn hôm nay, có lẽ đang mệt nhưng mình định bảo cô ấy bớt lo đi — liệu mình có đang bỏ sót điểm mù nào không?',
         sosLabel: 'SOS 10 Giây',
         deepLabel: 'Thấu Cảm Sâu',
         journalTitle: '📖 Nhật Ký Thấu Cảm & Chân Dung',
         journalDesc: 'Hành trình lưu giữ những bài học yêu thương mỗi ngày',
         synthBtn: '🧬 Tổng Kết Chân Dung',
         searchPlaceholder: '🔎 Tìm nhanh kỷ niệm hoặc tình huống...',
+        speechLocale: 'vi-VN',
         aiLangInstruction: 'BẮT BUỘC CHỈ TRẢ LỜI HOÀN TOÀN BẰNG TIẾNG VIỆT ẤM ÁP, TINH TẾ, THẤU CẢM. TUYỆT ĐỐI KHÔNG DÙNG TIẾNG ANH.'
       },
       tw: {
-        badge: '✨ 24/7 女性心理與情感共鳴日記',
+        badge: '✨ 24/7 自適應女性心理與情感共鳴日記',
         title: '讀懂女人 24/7',
         subtitle: '學會溫柔理解與真誠溝通的幸福旅程 • 創辦人：Sandy Thảo Nguyên',
         navTuvi: '紫微',
         wifeBtn: '❤️ 親愛的老婆（家庭）',
         partnerBtn: '🤝 女性合作夥伴 / 朋友',
         uploadBtn: '點擊選擇截圖，或按 Ctrl+V / Cmd+V 直接貼上圖片',
-        placeholder: '輸入她的訊息或對話背景（若已上傳/貼上截圖可留空）...',
+        placeholder: '輸入她的訊息、對話背景或你目前的想法...',
         sample1Btn: '「我沒事，只是有點累」',
         sample1Text: '我沒事啦，只是有點累而已，你先忙你的工作吧。',
         sample2Btn: '重視責任感',
         sample2Text: '夫妻之間最重要的是「責任」兩個字，而不是嘴上說得好聽。',
+        sample3Btn: '發訊前先檢視盲點',
+        sample3Text: '她今天話比較少，我猜她累了但想勸她別想太多——我是不是忽略了什麼情感盲點？',
         sosLabel: '10秒救援',
         deepLabel: '深度共情解析',
         journalTitle: '📖 情感共鳴日記與性格畫像',
         journalDesc: '記錄每一份用心理解與珍惜的日常',
         synthBtn: '🧬 總結性格畫像',
         searchPlaceholder: '🔎 搜尋日記關鍵字...',
+        speechLocale: 'zh-TW',
         aiLangInstruction: '請務必全程使用道地、溫暖、體貼的「台灣繁體中文」回答，絕對不要夾雜英文或簡體字。'
       },
       en: {
-        badge: '✨ 24/7 Empathy Assistant & Love Journal',
+        badge: '✨ 24/7 Adaptive Empathy Assistant & Love Journal',
         title: 'Decode Women 24/7',
         subtitle: 'A mindful journey to understanding and loving better • By Sandy Thảo Nguyên',
         navTuvi: 'Destiny',
         wifeBtn: '❤️ My Wife (Marriage)',
         partnerBtn: '🤝 Female Partner / Colleague',
         uploadBtn: 'Tap to upload or press Ctrl+V / Cmd+V to paste screenshot',
-        placeholder: 'Enter her message or context here (optional if screenshot uploaded/pasted)...',
+        placeholder: 'Enter her message, context, or your current reflection...',
         sample1Btn: '"I\'m fine, go work"',
         sample1Text: "I'm fine, just a little tired. You go ahead and keep working.",
         sample2Btn: 'Actions over words',
         sample2Text: 'In marriage, true responsibility through actions matters far more than sweet words.',
+        sample3Btn: 'Check blind spots first',
+        sample3Text: 'She seems quieter today; I am about to tell her not to overthink—what blind spots might I be missing?',
         sosLabel: '10s SOS',
         deepLabel: 'Deep Empathy',
         journalTitle: '📖 Empathy Journal & Persona',
         journalDesc: 'Cherishing every insight into her heart',
         synthBtn: '🧬 Personality Map',
         searchPlaceholder: '🔎 Search journal...',
+        speechLocale: 'en-US',
         aiLangInstruction: 'MUST RESPOND ENTIRELY IN NATURAL, WARM, EMPATHETIC ENGLISH. DO NOT INCLUDE INTERNAL THOUGHTS.'
       },
       ja: {
-        badge: '✨ 24時間 女性心理・共感ジャーナル',
+        badge: '✨ 24時間 適応型女性心理・共感ジャーナル',
         title: '女性心理デコード 24/7',
         subtitle: '大切な人を深く理解し、愛を育むコミュニケーション日記 • Sandy Thảo Nguyên',
         navTuvi: '命理',
         wifeBtn: '❤️ 妻・パートナー（家庭）',
         partnerBtn: '🤝 女性ビジネスパートナー',
         uploadBtn: 'タップして選択、または Ctrl+V / Cmd+V でスクショを貼付',
-        placeholder: '彼女の言葉や状況を入力してください（画像がある場合は空欄でも可）...',
+        placeholder: '彼女の言葉や状況、あるいはご自身の考えを入力してください...',
         sample1Btn: '「大丈夫、仕事続けて」',
         sample1Text: '大丈夫だよ、ちょっと疲れただけ。仕事続けていいよ。',
         sample2Btn: '言葉より行動と責任',
         sample2Text: '夫婦にとって一番大切なのは甘い言葉ではなく、行動で示す責任感だよ。',
+        sample3Btn: '送信前に盲点を確認',
+        sample3Text: '今日は少し口数が少ない様子。考えすぎないでと伝えようと思っているが、見落としている盲点はあるだろうか？',
         sosLabel: '10秒レスキュー',
         deepLabel: '深層心理を解析',
         journalTitle: '📖 共感ジャーナル＆性格プロファイル',
         journalDesc: '日々の思いやりと気づきの記録',
         synthBtn: '🧬 性格プロファイル',
         searchPlaceholder: '🔎 キーワード検索...',
+        speechLocale: 'ja-JP',
         aiLangInstruction: '必ず自然で温かく丁寧な「日本語」のみで回答してください。女性の「本音と建前」を優しく紐解いてください。'
       },
       ko: {
-        badge: '✨ 24/7 여성 심리 & 공감 다이어리',
+        badge: '✨ 24/7 적응형 여성 심리 & 공감 다이어리',
         title: '여자 마음 디코드 24/7',
         subtitle: '사랑하는 사람을 깊이 이해하고 배려하는 소통 여정 • Sandy Thảo Nguyên',
         navTuvi: '사주/명리',
         wifeBtn: '❤️ 사랑하는 아내 (가정)',
         partnerBtn: '🤝 여성 파트너 / 지인',
         uploadBtn: '이미지 선택 또는 Ctrl+V / Cmd+V 로 캡처 붙여넣기',
-        placeholder: '그녀의 말이나 상황을 입력하세요 (이미지가 있는 경우 비워두어도 됩니다)...',
+        placeholder: '그녀의 말이나 상황, 또는 지금 떠오른 생각을 입력하세요...',
         sample1Btn: '"괜찮아, 일 계속해"',
         sample1Text: '나 괜찮아, 그냥 좀 피곤해서 그래. 당신 일 계속해.',
         sample2Btn: '말보다 책임감',
         sample2Text: '부부 사이에 가장 중요한 건 달콤한 말이 아니라 행동으로 보여주는 책임감이야.',
+        sample3Btn: '보내기 전 맹점 점검',
+        sample3Text: '오늘 말이 좀 적은 편인데 너무 고민하지 말라고 말하려 한다. 내가 놓친 감정적 맹점이 있을까?',
         sosLabel: '10초 구조',
         deepLabel: '심층 공감 분석',
         journalTitle: '📖 공감 다이어리 & 성격 프로필',
         journalDesc: '매일의 따뜻한 이해와 배려의 기록',
         synthBtn: '🧬 성격 프로필 요약',
         searchPlaceholder: '🔎 키워드 검색...',
+        speechLocale: 'ko-KR',
         aiLangInstruction: '반드시 자연스럽고 따뜻하며 공감 어린 "한국어"로만 답변해 주세요.'
       }
     };
@@ -485,6 +553,7 @@
       document.getElementById('userInput').placeholder = t.placeholder;
       document.getElementById('uiSample1').textContent = t.sample1Btn;
       document.getElementById('uiSample2').textContent = t.sample2Btn;
+      document.getElementById('uiSample3').textContent = t.sample3Btn;
       document.getElementById('uiSosLabel').textContent = t.sosLabel;
       document.getElementById('uiDeepLabel').textContent = t.deepLabel;
       document.getElementById('uiJournalTitle').textContent = t.journalTitle;
@@ -495,7 +564,9 @@
 
     function setSample(num) {
       const t = I18N[currentLang] || I18N.vi;
-      document.getElementById('userInput').value = num === 1 ? t.sample1Text : t.sample2Text;
+      if (num === 1) document.getElementById('userInput').value = t.sample1Text;
+      else if (num === 2) document.getElementById('userInput').value = t.sample2Text;
+      else document.getElementById('userInput').value = t.sample3Text;
     }
 
     function togglePanel(panelId) {
@@ -539,6 +610,7 @@
     function saveConfig() {
       const gKey = document.getElementById('geminiKey').value.trim();
       const ghToken = document.getElementById('githubToken').value.trim();
+      cachedOrderedModels = null;
       localStorage.setItem('GMPN_GEMINI_KEY', gKey);
       localStorage.setItem('GMPN_GITHUB_TOKEN', ghToken);
       updateStatusDot(gKey, ghToken);
@@ -592,6 +664,20 @@
       copyTextDirect(document.getElementById('aiOutput').textContent, document.getElementById('uiCopyBtn'));
     }
 
+    function continueResultInLiveCoach() {
+      const analysisText = document.getElementById('aiOutput').textContent.trim();
+      if (!analysisText) return;
+      const panel = document.getElementById('liveCoachPanel');
+      panel.classList.remove('hidden');
+      liveConversationTurns.push({
+        role: 'Advisor',
+        text: analysisText.slice(0, 600)
+      });
+      appendLiveBubble('ai', 'Em đã nắm bối cảnh từ phần phân tích vừa rồi. Anh muốn hỏi sâu hoặc thử đặt tình huống tiếp theo nào?');
+      panel.scrollIntoView({ behavior: 'smooth', block: 'nearest' });
+      document.getElementById('liveQuickInput').focus();
+    }
+
     function processAndRenderReply(rawReply) {
       const container = document.getElementById('replyCardsContainer');
       const wrapper = document.getElementById('quickReplyCards');
@@ -602,7 +688,7 @@
       let match;
       while ((match = tagRegex.exec(rawReply)) !== null) {
         const cleanedMsg = match[1].replace(/\*\*/g, '').replace(/^[“"]|[”"]$/g, '').trim();
-        if (cleanedMsg.length >= 10) {
+        if (cleanedMsg.length >= 6) {
           extractedMessages.push(cleanedMsg);
         }
       }
@@ -759,8 +845,11 @@
       }
     }
 
-    async function callGeminiSmart(apiKey, parts) {
-      const t = I18N[currentLang] || I18N.vi;
+    async function resolveOrderedModels(apiKey, forceRefresh = false) {
+      if (!forceRefresh && Array.isArray(cachedOrderedModels) && cachedOrderedModels.length) {
+        return cachedOrderedModels;
+      }
+
       const listRes = await fetch(`https://generativelanguage.googleapis.com/v1beta/models?key=${encodeURIComponent(apiKey)}`);
       const listData = await listRes.json();
 
@@ -804,61 +893,73 @@
         }
       }
 
+      cachedOrderedModels = orderedModels.slice(0, 4);
+      return cachedOrderedModels;
+    }
+
+    async function callGeminiSmart(apiKey, parts) {
+      const t = I18N[currentLang] || I18N.vi;
+      let orderedModels = await resolveOrderedModels(apiKey, false);
       let lastError = null;
 
-      for (const modelName of orderedModels.slice(0, 4)) {
-        const supportsThinking = modelName.includes('2.5') || modelName.includes('3');
-        const payload = {
-          systemInstruction: {
-            parts: [{
-              text: t.aiLangInstruction + ' KHÔNG dùng dấu sao ** để in đậm. Chỉ bọc các câu nhắn gợi ý gửi cho đối phương trong cặp thẻ [[MSG]]...[[/MSG]].'
-            }]
-          },
-          contents: [{ parts }],
-          safetySettings: [
-            { category: 'HARM_CATEGORY_HARASSMENT', threshold: 'BLOCK_NONE' },
-            { category: 'HARM_CATEGORY_HATE_SPEECH', threshold: 'BLOCK_NONE' },
-            { category: 'HARM_CATEGORY_SEXUALLY_EXPLICIT', threshold: 'BLOCK_NONE' },
-            { category: 'HARM_CATEGORY_DANGEROUS_CONTENT', threshold: 'BLOCK_NONE' }
-          ]
-        };
+      for (let round = 0; round < 2; round++) {
+        for (const modelName of orderedModels) {
+          const supportsThinking = modelName.includes('2.5') || modelName.includes('3');
+          const payload = {
+            systemInstruction: {
+              parts: [{
+                text: t.aiLangInstruction + ' KHÔNG dùng dấu sao ** để in đậm. Chỉ bọc các câu nhắn gợi ý gửi cho đối phương trong cặp thẻ [[MSG]]...[[/MSG]].'
+              }]
+            },
+            contents: [{ parts }],
+            safetySettings: [
+              { category: 'HARM_CATEGORY_HARASSMENT', threshold: 'BLOCK_NONE' },
+              { category: 'HARM_CATEGORY_HATE_SPEECH', threshold: 'BLOCK_NONE' },
+              { category: 'HARM_CATEGORY_SEXUALLY_EXPLICIT', threshold: 'BLOCK_NONE' },
+              { category: 'HARM_CATEGORY_DANGEROUS_CONTENT', threshold: 'BLOCK_NONE' }
+            ]
+          };
 
-        if (supportsThinking) {
-          payload.generationConfig = { thinkingConfig: { thinkingBudget: 0 } };
-        }
-
-        for (let retry = 0; retry < 2; retry++) {
-          try {
-            const res = await fetch(`https://generativelanguage.googleapis.com/v1beta/${modelName}:generateContent?key=${encodeURIComponent(apiKey)}`, {
-              method: 'POST',
-              headers: { 'Content-Type': 'application/json' },
-              body: JSON.stringify(payload)
-            });
-            const data = await res.json();
-            const candidate = data?.candidates?.[0];
-
-            if (res.ok && candidate?.content?.parts) {
-              const finalText = candidate.content.parts
-                .filter(p => !p.thought && p.text)
-                .map(p => p.text)
-                .join('\n')
-                .trim();
-              if (finalText) return finalText;
-            }
-
-            lastError = data?.error?.message || `HTTP ${res.status}`;
-            console.warn(`Model ${modelName} (lần ${retry + 1}) gặp sự cố:`, lastError);
-
-            if (res.status === 429 || res.status === 503) {
-              await new Promise(r => setTimeout(r, 800 * (retry + 1)));
-              continue;
-            }
-            break;
-          } catch (err) {
-            lastError = err.message;
-            console.warn(`Lỗi mạng với model ${modelName}:`, lastError);
-            await new Promise(r => setTimeout(r, 600));
+          if (supportsThinking) {
+            payload.generationConfig = { thinkingConfig: { thinkingBudget: 0 } };
           }
+
+          for (let retry = 0; retry < 2; retry++) {
+            try {
+              const res = await fetch(`https://generativelanguage.googleapis.com/v1beta/${modelName}:generateContent?key=${encodeURIComponent(apiKey)}`, {
+                method: 'POST',
+                headers: { 'Content-Type': 'application/json' },
+                body: JSON.stringify(payload)
+              });
+              const data = await res.json();
+              const candidate = data?.candidates?.[0];
+
+              if (res.ok && candidate?.content?.parts) {
+                const finalText = candidate.content.parts
+                  .filter(p => !p.thought && p.text)
+                  .map(p => p.text)
+                  .join('\n')
+                  .trim();
+                if (finalText) return finalText;
+              }
+
+              lastError = data?.error?.message || `HTTP ${res.status}`;
+              console.warn(`Model ${modelName} (lần ${retry + 1}) gặp sự cố:`, lastError);
+
+              if (res.status === 429 || res.status === 503) {
+                await new Promise(r => setTimeout(r, 800 * (retry + 1)));
+                continue;
+              }
+              break;
+            } catch (err) {
+              lastError = err.message;
+              console.warn(`Lỗi mạng với model ${modelName}:`, lastError);
+              await new Promise(r => setTimeout(r, 600));
+            }
+          }
+        }
+        if (round === 0) {
+          orderedModels = await resolveOrderedModels(apiKey, true);
         }
       }
 
@@ -882,7 +983,12 @@
         return;
       }
 
-      const btn = mode === 'sos' ? document.getElementById('sosBtn') : document.getElementById('analyzeBtn');
+      const btnMap = {
+        sos: document.getElementById('sosBtn'),
+        deep: document.getElementById('analyzeBtn'),
+        critic: document.getElementById('criticBtn')
+      };
+      const btn = btnMap[mode] || document.getElementById('analyzeBtn');
       const oldHtml = btn.innerHTML;
       btn.disabled = true;
       btn.innerHTML = '<span>⏳</span><span>...</span>';
@@ -892,21 +998,38 @@
         : 'Context: Communication with a female business partner or colleague (polite, respectful, culturally nuanced).';
 
       const profileNote = baseProfile ? `\n[Background Profile / Destiny Chart Summary]:\n${baseProfile}\n` : '';
+      const recentNotes = cachedKnowledge.length
+        ? `\n[Recent Journal Cases]:\n${cachedKnowledge.slice(-5).map((it, idx) => `${idx + 1}. ${it.situation} -> ${it.analysis.slice(0, 180)}`).join('\n')}\n`
+        : '';
 
-      const prompt = mode === 'sos'
-        ? `You are an empathy & relationship expert from "Giải Mã Phụ Nữ 24/7" (Author: Sandy Thảo Nguyên). ${roleContext}${profileNote}
+      const adaptiveRule = 'Automatically detect the emotional tone, stress level, and core relational need (e.g., needing an ally rather than a fix-it lecture, clarity and accountability, gentle reassurance, or honest blind-spot reflection) and adapt the tone naturally.';
+
+      let prompt = '';
+      if (mode === 'sos') {
+        prompt = `You are an adaptive empathy & relationship expert from "Giải Mã Phụ Nữ 24/7" (Author: Sandy Thảo Nguyên). ${roleContext} ${adaptiveRule}${profileNote}
 ${t.aiLangInstruction}
 Provide an ultra-concise 10-SECOND SOS RESCUE with 3 bullet points (CRITICAL: wrap ONLY the ready-to-send message inside [[MSG]] and [[/MSG]] tags, do not use [[MSG]] anywhere else):
-• Emotional Thermometer (Level 1-5) & What she truly needs right now:
+• Emotional Thermometer (Level 1-5) & Detected Need:
 • What to strictly AVOID saying right now:
 • Ready-to-send warm reply: [[MSG]]write full ready-to-send message here[[/MSG]]
 
-Situation: "${input || 'Analyze the attached screenshot'}"`
-        : `You are an empathy & relationship expert from "Giải Mã Phụ Nữ 24/7" (Author: Sandy Thảo Nguyên). ${roleContext}${profileNote}
+Situation: "${input || 'Analyze the attached screenshot'}"`;
+      } else if (mode === 'critic') {
+        prompt = `You are a sharp, fair Socratic & psychological sparring partner inspired by the Oxford PhD critical-thinking method, applied to "Giải Mã Phụ Nữ 24/7" (Author: Sandy Thảo Nguyên). Do NOT simply flatter the user; challenge weak assumptions so the user thinks deeper and acts with genuine care and accountability. ${roleContext} ${adaptiveRule}${profileNote}${recentNotes}
+${t.aiLangInstruction}
+Structure the response into 4 clear parts (CRITICAL: wrap ONLY the final self-corrected message inside [[MSG]] and [[/MSG]] tags):
+1. ⚔️ Phản Biện Góc Nhìn Hiện Tại: 3 điểm yếu hoặc góc nhìn phiến diện dễ khiến cách hiểu/lập luận của người dùng lệch nhịp với cảm xúc thật của cô ấy.
+2. 📚 Đối Chiếu Hồ Sơ & Nhật Ký: Những chỗ người dùng có thể đang đơn giản hóa quá mức, hiểu nhầm tín hiệu, hoặc lặp lại phản ứng cũ chưa hiệu quả.
+3. 🌫️ Điểm Mù & Giả Định Ngầm: Những giả định ngầm người dùng đang mặc định mà chưa có bằng chứng rõ ràng (thời điểm, mức độ chịu tải, kỳ vọng trách nhiệm) + 2 câu hỏi tự soi lại trước khi nhắn.
+4. ✍️ Bản Nháp Sau Phản Biện: [[MSG]]write a grounded, respectful, non-defensive message refined after critical self-reflection[[/MSG]]
+
+Situation / User's current thought: "${input || 'Analyze the attached screenshot'}"`;
+      } else {
+        prompt = `You are an adaptive empathy & relationship expert from "Giải Mã Phụ Nữ 24/7" (Author: Sandy Thảo Nguyên). ${roleContext} ${adaptiveRule}${profileNote}${recentNotes}
 ${t.aiLangInstruction}
 Provide a clear, warm, practical analysis with 4 sections (CRITICAL: wrap ONLY the 3 suggested ready-to-send messages in section 3 inside [[MSG]] and [[/MSG]] tags, do not use [[MSG]] in sections 1, 2, or 4):
-1. 🌡️ Emotional Thermometer (Level 1-5) & Hidden Subtext (integrating profile/destiny context if provided)
-2. 🚧 Communication Mismatches to Avoid
+1. 🌡️ Emotional Thermometer (Level 1-5), Detected Need & Hidden Subtext (integrating profile/destiny/journal context naturally)
+2. 🚧 Communication Mismatches & Blind Spots to Avoid
 3. 💬 3 Natural Reply Options:
    - Warm & Caring: [[MSG]]write full message 1 here[[/MSG]]
    - Mature & Responsible: [[MSG]]write full message 2 here[[/MSG]]
@@ -914,6 +1037,7 @@ Provide a clear, warm, practical analysis with 4 sections (CRITICAL: wrap ONLY t
 4. 🎁 1 Practical Caring Action
 
 Situation: "${input || 'Analyze the attached screenshot'}"`;
+      }
 
       const parts = [{ text: prompt }];
       if (uploadedImageBase64) parts.push({ inline_data: { mime_type: uploadedImageMime, data: uploadedImageBase64 } });
@@ -922,19 +1046,23 @@ Situation: "${input || 'Analyze the attached screenshot'}"`;
         const rawReply = await callGeminiSmart(apiKey, parts);
         const statusEl = document.getElementById('pushResultMsg');
 
-        document.getElementById('resultTitle').textContent = mode === 'sos' ? '⚡ Cứu Nguy Giao Tiếp 10 Giây' : '💡 Góc Nhìn Thấu Cảm & Gợi Ý';
+        document.getElementById('resultTitle').textContent =
+          mode === 'sos' ? '⚡ Cứu Nguy Giao Tiếp 10 Giây' :
+          mode === 'critic' ? '🔍 Phản Biện Tư Duy & Soi Điểm Mù' :
+          '💡 Góc Nhìn Thấu Cảm & Gợi Ý';
         document.getElementById('resultBox').classList.remove('hidden');
         const cleanReply = processAndRenderReply(rawReply);
 
-        if (document.getElementById('autoPushToggle').checked && mode === 'deep') {
+        if (document.getElementById('autoPushToggle').checked && (mode === 'deep' || mode === 'critic')) {
           statusEl.textContent = '⏳ Đang lưu vào nhật ký...';
           const nowStr = new Date().toLocaleString('vi-VN');
           const prefix = contextMode === 'wife' ? '[Vợ Yêu] ' : '[Đối Tác] ';
+          const modeTag = mode === 'critic' ? '[Phản Biện] ' : '';
           const ok = await mutateGitHubData(
             (items) => {
               items.push({
                 date: nowStr,
-                situation: `[${currentLang.toUpperCase()}] ` + prefix + (input || 'Phân tích ảnh chụp màn hình'),
+                situation: `[${currentLang.toUpperCase()}] ` + modeTag + prefix + (input || 'Phân tích ảnh chụp màn hình'),
                 analysis: cleanReply
               });
               return items;
@@ -955,6 +1083,182 @@ Situation: "${input || 'Analyze the attached screenshot'}"`;
       } finally {
         btn.disabled = false;
         btn.innerHTML = oldHtml;
+      }
+    }
+
+    function toggleLiveCoachPanel() {
+      const panel = document.getElementById('liveCoachPanel');
+      panel.classList.toggle('hidden');
+      if (!panel.classList.contains('hidden')) {
+        document.getElementById('liveQuickInput').focus();
+      } else {
+        stopSpeechNow();
+      }
+    }
+
+    function stopSpeechNow() {
+      if ('speechSynthesis' in window) {
+        window.speechSynthesis.cancel();
+      }
+    }
+
+    function resetLiveSession() {
+      liveConversationTurns = [];
+      stopSpeechNow();
+      document.getElementById('liveChatHistory').innerHTML = `
+        <div class="p-3 rounded-xl bg-emerald-950/40 border border-emerald-500/20 text-emerald-200 leading-relaxed">
+          Đã làm mới phiên trò chuyện. Anh đang muốn gỡ rối tình huống nào cứ nói tự nhiên nhé!
+        </div>`;
+    }
+
+    function speakAdviceMultilingual(text) {
+      if (!document.getElementById('voiceAutoSpeak')?.checked) return;
+      if (!('speechSynthesis' in window)) return;
+      stopSpeechNow();
+
+      const t = I18N[currentLang] || I18N.vi;
+      const cleanSpeech = text.replace(/\[\[MSG\]\]|\[\[\/MSG\]\]|\*\*/g, '').trim();
+      if (!cleanSpeech) return;
+
+      const chunks = cleanSpeech.match(/[^.!?。\n]+[.!?。\n]?/g) || [cleanSpeech];
+      const voices = window.speechSynthesis.getVoices() || [];
+      const langPrefix = t.speechLocale.split('-')[0];
+      const matchedVoice = voices.find(v => (v.lang || '').toLowerCase().startsWith(langPrefix));
+
+      chunks.forEach((chunk) => {
+        const part = chunk.trim();
+        if (!part) return;
+        const utter = new SpeechSynthesisUtterance(part);
+        utter.lang = t.speechLocale;
+        if (matchedVoice) utter.voice = matchedVoice;
+        utter.rate = 1.02;
+        window.speechSynthesis.speak(utter);
+      });
+    }
+
+    function toggleMicInput() {
+      const SpeechRecognition = window.SpeechRecognition || window.webkitSpeechRecognition;
+      const t = I18N[currentLang] || I18N.vi;
+      if (!SpeechRecognition) {
+        alert('Trình duyệt này chưa hỗ trợ nhận diện giọng nói trực tiếp. Anh có thể dùng nút micro trên bàn phím điện thoại hoặc nhập nhanh vào ô bên cạnh nhé!');
+        return;
+      }
+
+      if (isListeningMic && speechRecognizer) {
+        speechRecognizer.stop();
+        return;
+      }
+
+      stopSpeechNow();
+      speechRecognizer = new SpeechRecognition();
+      speechRecognizer.lang = t.speechLocale;
+      speechRecognizer.interimResults = false;
+      speechRecognizer.maxAlternatives = 1;
+
+      speechRecognizer.onstart = () => {
+        isListeningMic = true;
+        document.getElementById('micBtnLabel').textContent = 'Đang nghe...';
+        document.getElementById('micRecordBtn').classList.add('animate-pulse');
+      };
+
+      speechRecognizer.onresult = (event) => {
+        const transcript = event.results[0][0].transcript;
+        document.getElementById('liveQuickInput').value = transcript;
+        sendLiveTurn();
+      };
+
+      speechRecognizer.onerror = () => {
+        isListeningMic = false;
+        document.getElementById('micBtnLabel').textContent = 'Nhấn Để Nói';
+        document.getElementById('micRecordBtn').classList.remove('animate-pulse');
+      };
+
+      speechRecognizer.onend = () => {
+        isListeningMic = false;
+        document.getElementById('micBtnLabel').textContent = 'Nhấn Để Nói';
+        document.getElementById('micRecordBtn').classList.remove('animate-pulse');
+      };
+
+      speechRecognizer.start();
+    }
+
+    function appendLiveBubble(role, text) {
+      const box = document.getElementById('liveChatHistory');
+      const div = document.createElement('div');
+      const cleanText = text.replace(/\[\[MSG\]\]/g, '“').replace(/\[\[\/MSG\]\]/g, '”').replace(/\*\*/g, '');
+
+      if (role === 'user') {
+        div.className = 'p-3 rounded-xl bg-slate-800/90 text-slate-100 ml-8 border border-slate-700';
+        div.textContent = '🗣️ Anh: ' + cleanText;
+      } else {
+        div.className = 'p-3 rounded-xl bg-emerald-950/45 text-emerald-100 mr-2 border border-emerald-500/25 space-y-2';
+        const p = document.createElement('div');
+        p.className = 'whitespace-pre-line leading-relaxed';
+        p.textContent = '🧠 Cố vấn AI: ' + cleanText;
+
+        const actions = document.createElement('div');
+        actions.className = 'flex items-center gap-2 pt-1';
+
+        const copyBtn = document.createElement('button');
+        copyBtn.className = 'px-2.5 py-1 rounded-lg bg-emerald-600/25 hover:bg-emerald-600/40 text-[11px] text-emerald-200 border border-emerald-500/30';
+        copyBtn.textContent = '📋 Copy';
+        copyBtn.onclick = () => copyTextDirect(cleanText, copyBtn);
+
+        const speakBtn = document.createElement('button');
+        speakBtn.className = 'px-2.5 py-1 rounded-lg bg-slate-800 hover:bg-slate-700 text-[11px] text-slate-200 border border-slate-700';
+        speakBtn.textContent = '🔊 Đọc lại';
+        speakBtn.onclick = () => speakAdviceMultilingual(cleanText);
+
+        actions.appendChild(copyBtn);
+        actions.appendChild(speakBtn);
+        div.appendChild(p);
+        div.appendChild(actions);
+      }
+
+      box.appendChild(div);
+      box.scrollTop = box.scrollHeight;
+    }
+
+    async function sendLiveTurn() {
+      const apiKey = document.getElementById('geminiKey').value.trim();
+      const inputEl = document.getElementById('liveQuickInput');
+      const userSpeech = inputEl.value.trim();
+      const t = I18N[currentLang] || I18N.vi;
+
+      if (!apiKey) {
+        document.getElementById('settingsPanel').classList.remove('hidden');
+        alert('Vui lòng nhập Google Gemini API Key trước!');
+        return;
+      }
+      if (!userSpeech) return;
+
+      inputEl.value = '';
+      appendLiveBubble('user', userSpeech);
+      liveConversationTurns.push({ role: 'User', text: userSpeech });
+
+      const baseProfile = document.getElementById('baseProfileText').value.trim();
+      const recentJournal = cachedKnowledge.slice(-4).map(it => `- ${it.situation}`).join('\n');
+      const dialogContext = liveConversationTurns.slice(-6).map(turn => `${turn.role}: ${turn.text}`).join('\n');
+
+      const livePrompt = `You are the world-class adaptive real-time psychological & relationship advisor for "Giải Mã Phụ Nữ 24/7" (Author: Sandy Thảo Nguyên).
+Operate on a 4-stage real-time decision loop (Context Sensing -> Emotional Trajectory Prediction -> Optimal Communication Path -> Clear Spoken Advice):
+- Automatically adapt your tone to the user's state and her emotional signal.
+- Be warm, grounded, sharp, and concise (around 90-140 words so it sounds natural when read aloud).
+- Do NOT flatter blindly; spot emotional blind spots and give 1 concrete, ready-to-say sentence or action right now.
+- ${t.aiLangInstruction}
+${baseProfile ? `[Background Profile]: ${baseProfile}\n` : ''}${recentJournal ? `[Recent Context]:\n${recentJournal}\n` : ''}
+[Live Conversation]:
+${dialogContext}
+
+Respond directly as the advisor speaking to him right now (no ** markdown):`;
+
+      try {
+        const reply = await callGeminiSmart(apiKey, [{ text: livePrompt }]);
+        liveConversationTurns.push({ role: 'Advisor', text: reply });
+        appendLiveBubble('ai', reply);
+        speakAdviceMultilingual(reply);
+      } catch (err) {
+        appendLiveBubble('ai', err.message);
       }
     }
 
